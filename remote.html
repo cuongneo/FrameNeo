@@ -170,7 +170,8 @@
         <div>
           <label data-i18n="lblTheme">Chủ đề bày trí (Theme)</label>
           <select id="cfgTheme">
-            <option value="cyber_hud">Cyber HUD (Viễn tưởng tối giản)</option>
+            <option value="frameneo">FrameNeo (Vàng Gold · Bio NeoC — Mặc định)</option>
+            <option value="cyber_hud">Cyber HUD (Viễn tưởng Cyan/Tím)</option>
             <option value="cinema">Cinema Editorial (Tạp chí điện ảnh)</option>
             <option value="polaroid">Gallery Polaroid (Khung nghệ thuật)</option>
             <option value="zen">Zen Pure (Tối giản tuyệt đối)</option>
@@ -372,7 +373,7 @@ async function connectFrame() {
 function fillForm(c) {
   if (!c) return;
   document.getElementById("cfgSource").value = String(c.sourceMode ?? 0);
-  document.getElementById("cfgTheme").value = c.theme || "cyber_hud";
+  document.getElementById("cfgTheme").value = c.theme || "frameneo";
   document.getElementById("cfgSharedUrl").value = c.sharedUrl || "";
   document.getElementById("cfgCollage").value = String(c.portraitCollage || 2);
   document.getElementById("cfgFit").value = c.fitMode || "smart_fill";

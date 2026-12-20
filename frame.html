@@ -52,6 +52,24 @@
       border: 1px solid rgba(34, 211, 238, 0.45);
       border-radius: 16px; padding: 12px 16px;
     }
+    .theme-frameneo #stage { background: #14100d; }
+    .theme-frameneo .hud-box {
+      background: rgba(30, 24, 19, var(--glass-alpha));
+      border: 1px solid rgba(212, 168, 95, 0.48);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.72);
+    }
+    .theme-frameneo #calHeader, .theme-frameneo #weatherTemp { color: #e7c685; }
+    .theme-frameneo #timeTxt { color: #f5efe6; }
+    .theme-frameneo #solarRow { color: #cbbda9; }
+    .theme-frameneo #lunarRow { color: #d4a85f; }
+    .theme-frameneo #weatherRow, .theme-frameneo .cal-meta { color: #988875; }
+    .theme-frameneo #quoteTxt { color: #f5efe6; }
+    .theme-frameneo #msgBox {
+      background: linear-gradient(135deg, rgba(30,24,19,0.95), rgba(62,45,24,0.95));
+      border-color: #d4a85f;
+      box-shadow: 0 10px 30px rgba(212,168,95,0.28);
+    }
+    .theme-frameneo #msgSender { color: #e7c685; }
     .theme-cinema .hud-box { background: rgba(5, 8, 17, 0.25); border-color: transparent; }
     .theme-zen #calBox, .theme-zen #quoteBox, .theme-zen #weatherRow, .theme-zen #lunarRow { display: none !important; }
     .theme-zen .hud-box { background: rgba(5, 8, 17, 0.25); border-color: transparent; }
@@ -192,7 +210,7 @@ let frameCode = localStorage.getItem("fn_pwa_code") || ("FN-" + Math.random().to
 let framePin = localStorage.getItem("fn_pwa_pin") || "1234";
 let cfg = {
   language: "vi", sharedUrl: "", intervalSec: 12, quoteIntervalSec: 20,
-  shuffle: false, fitMode: "smart_fill", portraitCollage: 2, theme: "cyber_hud",
+  shuffle: false, fitMode: "smart_fill", portraitCollage: 2, theme: "frameneo",
   showClock: true, showCalendar: true, showQuotes: true, antiBurnIn: true,
   weatherCity: "Hanoi", overlayScale: 100, glassOpacity: 45,
   calendarUrls: [], quotes: ["Mỗi ngày là một khởi đầu mới để sống trọn vẹn hơn."],
@@ -254,7 +272,7 @@ function showCtrl(autoHide) {
 }
 
 function applyThemeAndPrefs() {
-  document.body.className = `theme-${cfg.theme || "cyber_hud"} ${cfg.fitMode === "contain_blur" ? "contain-mode" : ""}`;
+  document.body.className = `theme-${cfg.theme || "frameneo"} ${cfg.fitMode === "contain_blur" ? "contain-mode" : ""}`;
   const hud = document.getElementById("hud");
   hud.style.setProperty("--scale", (cfg.overlayScale || 100) / 100);
   hud.style.setProperty("--glass-alpha", (cfg.glassOpacity || 45) / 100);
