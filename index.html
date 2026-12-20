@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FrameNeo — Khung Ảnh Google Photos Tương Lai cho Android Cũ &amp; iPhone</title>
-  <meta name="description" content="Biến điện thoại Android cũ và iPhone 8 Plus thành Khung Ảnh Số Google Photos phong cách Sci-Fi HUD. Tự chạy toàn bộ thư viện ảnh, ghép 2-3 ảnh dọc, Lịch iCloud, Âm lịch Việt Nam, Thời tiết, Quote và Điều khiển 4G." />
+  <meta name="description" content="Biến điện thoại Android cũ và iPhone / iPad thành Khung Ảnh Số Google Photos phong cách Sci-Fi HUD. Tự chạy toàn bộ thư viện ảnh, ghép 2-3 ảnh dọc, Lịch iCloud, Âm lịch Việt Nam, Thời tiết, Quote và Điều khiển 4G." />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <script src="/lunar.js"></script>
@@ -127,7 +127,7 @@
     </a>
     <div class="nav-links">
       <a class="pill primary" href="/remote.html" data-i18n="navRemote">📡 Điều khiển từ xa 4G</a>
-      <a class="pill" href="/frame.html" data-i18n="navPwa">📱 Mở trên iPhone 8 Plus</a>
+      <a class="pill" href="/frame.html" data-i18n="navPwa">📱 Mở trên iPhone / iPad</a>
       <a class="pill" href="#download" data-i18n="navDl">⬇ Tải Android APK</a>
       <button class="pill" id="btnLang">🇬🇧 EN</button>
     </div>
@@ -136,13 +136,13 @@
 
 <main class="container">
   <section class="hero">
-    <span class="badge">ANDROID 5.0+ APK · IPHONE 8 PLUS PWA · CLOUD REMOTE 4G</span>
+    <span class="badge">ANDROID 5.0+ APK · IPHONE / IPAD PWA · CLOUD REMOTE 4G</span>
     <h1 data-i18n="heroH1">Biến Điện Thoại Cũ Thành Khung Ảnh Số Google Photos Tương Lai</h1>
     <p data-i18n="heroP">Tự động trình chiếu toàn bộ kho ảnh Google Photos không giới hạn, ghép 2–3 ảnh dọc thông minh, hiện Lịch iCloud góc phải, Đồng hồ + Lịch Âm Dương Việt Nam, Thời tiết, câu Quote tự chỉnh và điều khiển qua 4G/Wi-Fi ở bất cứ đâu.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://github.com/cuongneo/FrameNeo/releases/latest" target="_blank" data-i18n="ctaApk">⬇ Tải FrameNeo v2.0.0 (.APK)</a>
       <a class="btn" href="/remote.html" data-i18n="ctaRemote">📡 Điều khiển từ xa 4G / Wi-Fi</a>
-      <a class="btn" href="/frame.html" data-i18n="ctaIphone">📱 Chạy trên iPhone 8 Plus (PWA)</a>
+      <a class="btn" href="/frame.html" data-i18n="ctaIphone">📱 Chạy trên iPhone / iPad (PWA)</a>
     </div>
 
     <div class="demo-frame">
@@ -196,14 +196,14 @@
   </section>
 
   <section id="download" style="margin-top:46px;">
-    <h2 class="sec-title" data-i18n="dlTitle">Cài đặt cho Android cũ &amp; iPhone 8 Plus</h2>
+    <h2 class="sec-title" data-i18n="dlTitle">Cài đặt cho Android cũ &amp; iPhone / iPad</h2>
     <div class="grid3">
       <div class="card">
         <h3>🤖 Máy Android cũ (Android 5.0+)</h3>
         <p>1. Tải file <b>FrameNeo_v2.0.0.apk</b> (~2.5 MB) từ GitHub Release.<br/>2. Cài đặt và mở app, đăng nhập Google Photos 1 lần.<br/>3. Xem Mã khung ảnh trong ⚙ Cài đặt để điều khiển qua 4G.</p>
       </div>
       <div class="card">
-        <h3>🍎 iPhone 8 Plus / iPad cũ (PWA)</h3>
+        <h3>🍎 iPhone / iPad cũ (PWA)</h3>
         <p>1. Mở <a href="/frame.html" style="color:#22d3ee;">frameneo.cuongthethoi.com/frame.html</a> bằng Safari.<br/>2. Bấm nút <b>Chia sẻ → Thêm vào MH chính</b>.<br/>3. Vào <i>Cài đặt → Màn hình → Tự động khóa → Không</i>.</p>
       </div>
       <div class="card">
@@ -242,11 +242,11 @@ tickDemo(); setInterval(tickDemo, 15000);
 
 let lang = localStorage.getItem("fn_home_lang") || "vi";
 const EN = {
-  navRemote: "📡 4G Remote", navPwa: "📱 iPhone 8 Plus PWA", navDl: "⬇ Download APK",
+  navRemote: "📡 4G Remote", navPwa: "📱 iPhone / iPad PWA", navDl: "⬇ Download APK",
   heroH1: "Turn Old Phones Into a Futuristic Google Photos Smart Frame",
   heroP: "Auto-play your entire Google Photos library, split 2-3 portrait photos, iCloud Calendar, Lunar-Solar Calendar, Weather, Custom Quotes & 4G Cloud Remote.",
-  ctaApk: "⬇ Download FrameNeo v2.0.0 (.APK)", ctaRemote: "📡 4G / Wi-Fi Remote Control", ctaIphone: "📱 Launch on iPhone 8 Plus (PWA)",
-  featTitle: "FrameNeo v2.0 Highlights", dlTitle: "Install on Old Android & iPhone 8 Plus"
+  ctaApk: "⬇ Download FrameNeo v2.0.0 (.APK)", ctaRemote: "📡 4G / Wi-Fi Remote Control", ctaIphone: "📱 Launch on iPhone / iPad (PWA)",
+  featTitle: "FrameNeo v2.0 Highlights", dlTitle: "Install on Old Android & iPhone / iPad"
 };
 function applyLang() {
   if (lang === "en") {

@@ -1,8 +1,8 @@
 # FrameNeo — Khung Ảnh Số Google Photos Tương Lai (Android 5.0+ & iPhone PWA)
 
-> **Trang chủ:** [frameneo.cuongthethoi.com](https://frameneo.cuongthethoi.com) · **Điều khiển từ xa 4G:** [frameneo.cuongthethoi.com/remote.html](https://frameneo.cuongthethoi.com/remote.html) · **Bản iPhone 8 Plus PWA:** [frameneo.cuongthethoi.com/frame.html](https://frameneo.cuongthethoi.com/frame.html)
+> **Trang chủ:** [frameneo.cuongthethoi.com](https://frameneo.cuongthethoi.com) · **Điều khiển từ xa 4G:** [frameneo.cuongthethoi.com/remote.html](https://frameneo.cuongthethoi.com/remote.html) · **Bản iPhone / iPad PWA:** [frameneo.cuongthethoi.com/frame.html](https://frameneo.cuongthethoi.com/frame.html)
 
-**FrameNeo** biến điện thoại/máy tính bảng Android cũ (từ Android 5.0) và iPhone 8 Plus cũ thành Khung Ảnh Số phong cách **Sci-Fi HUD tối giản**, không quảng cáo, chạy bền bỉ 24/7:
+**FrameNeo** biến điện thoại/máy tính bảng Android cũ (từ Android 5.0) và iPhone / iPad cũ thành Khung Ảnh Số phong cách **Sci-Fi HUD tối giản**, không quảng cáo, chạy bền bỉ 24/7:
 
 - **Trình chiếu toàn bộ kho ảnh Google Photos (Android):** Đăng nhập 1 lần, tự chạy hàng chục nghìn ảnh không giới hạn, hỗ trợ trộn ngẫu nhiên nhiều mốc thời gian.
 - **Hiển thị ảnh thông minh:** Smart Crop tránh cắt đầu người, nền mờ Blur, tùy chọn ghép **2 hoặc 3 ảnh dọc** song song trên màn hình ngang.
