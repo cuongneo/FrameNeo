@@ -3,10 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FrameNeo — Khung Ảnh Google Photos Tương Lai cho Android Cũ &amp; iPhone</title>
-  <meta name="description" content="Biến điện thoại Android cũ và iPhone / iPad thành Khung Ảnh Số Google Photos phong cách Sci-Fi HUD. Tự chạy toàn bộ thư viện ảnh, ghép 2-3 ảnh dọc, Lịch iCloud, Âm lịch Việt Nam, Thời tiết, Quote và Điều khiển 4G." />
+  <title>FrameNeo — Khung Ảnh Google Photos Tương Lai cho Android Cũ &amp; iPhone / iPad</title>
+  <meta name="description" content="Biến điện thoại Android cũ (5.0+) và iPhone / iPad thành Khung Ảnh Số Google Photos phong cách Sci-Fi HUD. Tự chạy toàn bộ thư viện ảnh, ghép 2-3 ảnh dọc, Lịch iCloud, Âm lịch Việt Nam, Thời tiết, Quote và Điều khiển 4G." />
+  <link rel="canonical" href="https://frameneo.cuongthethoi.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://frameneo.cuongthethoi.com/" />
+  <meta property="og:title" content="FrameNeo v2.0 — Khung Ảnh Google Photos Tương Lai (Android &amp; iPhone / iPad)" />
+  <meta property="og:description" content="Biến máy cũ thành Khung Ảnh Số Sci-Fi HUD: toàn bộ Google Photos, ghép 2-3 ảnh dọc, Lịch iCloud, Âm lịch VN, Thời tiết, Quote &amp; Remote 4G." />
+  <meta property="og:image" content="https://frameneo.cuongthethoi.com/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="FrameNeo v2.0 — Futuristic Google Photos Smart Frame" />
+  <meta name="twitter:image" content="https://frameneo.cuongthethoi.com/icon-512.png" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FrameNeo",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Android 5.0+, iOS / iPadOS PWA",
+    "softwareVersion": "2.0.0",
+    "url": "https://frameneo.cuongthethoi.com/",
+    "downloadUrl": "https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "NeoC", "url": "https://cuongthethoi.com" }
+  }
+  </script>
   <script src="/lunar.js"></script>
   <style>
     :root {
@@ -30,7 +53,7 @@
     }
     .nav {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(5, 8, 17, 0.85); backdrop-filter: blur(14px);
+      background: rgba(5, 8, 17, 0.86); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .nav-in {
@@ -43,13 +66,13 @@
     .pill {
       padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
       text-decoration: none; color: #e2e8f0; background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12); cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.12); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
     .pill:hover { border-color: var(--cyan); color: #fff; }
     .pill.primary { background: linear-gradient(135deg, #06b6d4, #6366f1); border: none; color: #fff; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 36px 18px; }
-    .hero { text-align: center; padding: 28px 0 18px; }
+    .hero { text-align: center; padding: 24px 0 18px; }
     .badge {
       display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
       background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.35); color: var(--cyan);
@@ -71,7 +94,6 @@
     .btn.primary { background: linear-gradient(135deg, #06b6d4, #6366f1); border: none; box-shadow: 0 10px 30px rgba(6,182,212,0.3); }
     .btn:hover { transform: translateY(-2px); transition: 0.2s; }
 
-    /* Interactive Demo Frame */
     .demo-frame {
       margin: 34px auto 0; max-width: 880px; aspect-ratio: 16/9; border-radius: 22px;
       position: relative; overflow: hidden; border: 2px solid rgba(34,211,238,0.4);
@@ -88,7 +110,7 @@
       position: absolute; background: rgba(11,18,32,0.58); backdrop-filter: blur(10px);
       border: 1px solid rgba(34,211,238,0.45); border-radius: 14px; padding: 10px 14px; text-align: left;
     }
-    .demo-cal { top: 16px; right: 16px; width: 230px; font-size: 12px; }
+    .demo-cal { top: 16px; right: 16px; width: 235px; font-size: 12px; }
     .demo-clock { bottom: 16px; left: 16px; }
     .demo-quote { bottom: 16px; right: 16px; max-width: 280px; font-size: 12px; font-style: italic; }
     @media (max-width: 680px) { .demo-cal, .demo-quote { display: none; } }
@@ -101,6 +123,11 @@
     }
     .card h3 { font-size: 16px; color: var(--cyan); margin-bottom: 8px; }
     .card p { font-size: 14px; color: var(--muted); }
+    .sha-box {
+      margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(2,6,23,0.75);
+      border: 1px solid rgba(148,163,184,0.2); font-family: monospace; font-size: 11px;
+      color: #94a3b8; word-break: break-all;
+    }
 
     .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
     .eco-card {
@@ -111,6 +138,11 @@
     .eco-card b { color: var(--gold); font-size: 15px; display: block; margin-bottom: 4px; }
     .eco-card span { font-size: 13px; color: var(--muted); }
 
+    #backTop {
+      position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(15,23,42,0.9); border: 1px solid var(--cyan); color: var(--cyan);
+      font-size: 18px; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 40;
+    }
     footer {
       text-align: center; padding: 28px 18px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 13px; margin-top: 30px;
@@ -126,9 +158,9 @@
       <span>FrameNeo <small style="color:#22d3ee;font-size:12px;">v2.0</small></span>
     </a>
     <div class="nav-links">
-      <a class="pill primary" href="/remote.html" data-i18n="navRemote">📡 Điều khiển từ xa 4G</a>
-      <a class="pill" href="/frame.html" data-i18n="navPwa">📱 Mở trên iPhone / iPad</a>
-      <a class="pill" href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk" download data-i18n="navDl">⬇ Tải Android APK</a>
+      <a class="pill primary" href="/remote.html" data-vi="📡 Điều khiển từ xa 4G" data-en="📡 4G Remote">📡 Điều khiển từ xa 4G</a>
+      <a class="pill" href="/frame.html" data-vi="📱 Mở trên iPhone / iPad" data-en="📱 iPhone / iPad PWA">📱 Mở trên iPhone / iPad</a>
+      <a class="pill" href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk" download data-vi="⬇ Tải Android APK" data-en="⬇ Download APK">⬇ Tải Android APK</a>
       <button class="pill" id="btnLang">🇬🇧 EN</button>
     </div>
   </div>
@@ -137,21 +169,21 @@
 <main class="container">
   <section class="hero">
     <span class="badge">ANDROID 5.0+ APK · IPHONE / IPAD PWA · CLOUD REMOTE 4G</span>
-    <h1 data-i18n="heroH1">Biến Điện Thoại Cũ Thành Khung Ảnh Số Google Photos Tương Lai</h1>
-    <p data-i18n="heroP">Tự động trình chiếu toàn bộ kho ảnh Google Photos không giới hạn, ghép 2–3 ảnh dọc thông minh, hiện Lịch iCloud góc phải, Đồng hồ + Lịch Âm Dương Việt Nam, Thời tiết, câu Quote tự chỉnh và điều khiển qua 4G/Wi-Fi ở bất cứ đâu.</p>
+    <h1 data-vi="Biến Điện Thoại Cũ Thành Khung Ảnh Số Google Photos Tương Lai" data-en="Turn Old Phones Into a Futuristic Google Photos Smart Frame">Biến Điện Thoại Cũ Thành Khung Ảnh Số Google Photos Tương Lai</h1>
+    <p data-vi="Tự động trình chiếu toàn bộ kho ảnh Google Photos không giới hạn, ghép 2–3 ảnh dọc thông minh, hiện Lịch iCloud góc phải, Đồng hồ + Lịch Âm Dương Việt Nam, Thời tiết, câu Quote tự chỉnh và điều khiển qua 4G/Wi-Fi ở bất cứ đâu." data-en="Auto-play your entire Google Photos library, split 2–3 portrait photos, iCloud Calendar, Lunar-Solar Calendar, Weather, Custom Quotes &amp; 4G Cloud Remote from anywhere.">Tự động trình chiếu toàn bộ kho ảnh Google Photos không giới hạn, ghép 2–3 ảnh dọc thông minh, hiện Lịch iCloud góc phải, Đồng hồ + Lịch Âm Dương Việt Nam, Thời tiết, câu Quote tự chỉnh và điều khiển qua 4G/Wi-Fi ở bất cứ đâu.</p>
     <div class="cta-row">
-      <a class="btn primary" href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk" download data-i18n="ctaApk">⬇ Tải FrameNeo v2.0.0 (.APK)</a>
-      <a class="btn" href="/remote.html" data-i18n="ctaRemote">📡 Điều khiển từ xa 4G / Wi-Fi</a>
-      <a class="btn" href="/frame.html" data-i18n="ctaIphone">📱 Chạy trên iPhone / iPad (PWA)</a>
+      <a class="btn primary" href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk" download data-vi="⬇ Tải FrameNeo v2.0.0 (.APK)" data-en="⬇ Download FrameNeo v2.0.0 (.APK)">⬇ Tải FrameNeo v2.0.0 (.APK)</a>
+      <a class="btn" href="/remote.html" data-vi="📡 Điều khiển từ xa 4G / Wi-Fi" data-en="📡 4G / Wi-Fi Remote Control">📡 Điều khiển từ xa 4G / Wi-Fi</a>
+      <a class="btn" href="/frame.html" data-vi="📱 Chạy trên iPhone / iPad (PWA)" data-en="📱 Launch on iPhone / iPad (PWA)">📱 Chạy trên iPhone / iPad (PWA)</a>
     </div>
 
     <div class="demo-frame">
       <div class="demo-grid"></div>
       <div class="demo-hud demo-cal">
-        <div style="color:#67e8f9;font-weight:700;font-size:11px;margin-bottom:6px;">📅 LỊCH ICLOUD SẮP TỚI</div>
-        <div><span style="color:#22d3ee;">●</span> Họp dự án · 09:00</div>
-        <div><span style="color:#f59e0b;">●</span> Đưa con đi học · 16:30</div>
-        <div><span style="color:#a855f7;">●</span> Sinh nhật gia đình · 19:00</div>
+        <div style="color:#67e8f9;font-weight:700;font-size:11px;margin-bottom:6px;" data-vi="📅 LỊCH ICLOUD SẮP TỚI" data-en="📅 UPCOMING ICLOUD SCHEDULE">📅 LỊCH ICLOUD SẮP TỚI</div>
+        <div><span style="color:#22d3ee;">●</span> <span data-vi="Họp dự án · 09:00" data-en="Project Meeting · 09:00">Họp dự án · 09:00</span></div>
+        <div><span style="color:#f59e0b;">●</span> <span data-vi="Đưa con đi học · 16:30" data-en="Pick up kids · 16:30">Đưa con đi học · 16:30</span></div>
+        <div><span style="color:#a855f7;">●</span> <span data-vi="Sinh nhật gia đình · 19:00" data-en="Family Dinner · 19:00">Sinh nhật gia đình · 19:00</span></div>
       </div>
       <div class="demo-hud demo-clock">
         <div style="display:flex;align-items:baseline;gap:12px;">
@@ -161,105 +193,111 @@
         <div id="demoSolar" style="font-size:13px;color:#e2e8f0;margin-top:3px;">Chủ Nhật, 20/12/2026</div>
         <div id="demoLunar" style="font-size:12px;color:#fde68a;">🌙 Âm lịch: 12/11</div>
       </div>
-      <div class="demo-hud demo-quote">“Hạnh phúc không phải đích đến, mà là từng khoảnh khắc bên gia đình.”</div>
+      <div class="demo-hud demo-quote" data-vi="“Hạnh phúc không phải đích đến, mà là từng khoảnh khắc bên gia đình.”" data-en="“Happiness is not a destination, it's every moment shared with family.”">“Hạnh phúc không phải đích đến, mà là từng khoảnh khắc bên gia đình.”</div>
     </div>
   </section>
 
   <section style="margin-top:46px;">
-    <h2 class="sec-title" data-i18n="featTitle">Tính năng nổi bật của FrameNeo v2.0</h2>
+    <h2 class="sec-title" data-vi="Tính năng nổi bật của FrameNeo v2.0" data-en="FrameNeo v2.0 Highlights">Tính năng nổi bật của FrameNeo v2.0</h2>
     <div class="grid3">
       <div class="card">
-        <h3>🖼️ Toàn bộ Google Photos &amp; Ghép 2–3 ảnh dọc</h3>
-        <p>Đăng nhập 1 lần trên Android để chiếu không giới hạn hàng vạn ảnh. Hỗ trợ ghép 2–3 ảnh dọc song song, nền mờ Blur và Smart Crop tránh cắt đầu người.</p>
+        <h3 data-vi="🖼️ Toàn bộ Google Photos &amp; Ghép 2–3 ảnh dọc" data-en="🖼️ Full Google Photos &amp; 2–3 Portrait Split">🖼️ Toàn bộ Google Photos &amp; Ghép 2–3 ảnh dọc</h3>
+        <p data-vi="Đăng nhập 1 lần trên Android để chiếu không giới hạn hàng vạn ảnh. Hỗ trợ ghép 2–3 ảnh dọc song song, nền mờ Blur và Smart Crop tránh cắt đầu người." data-en="Sign in once on Android to play unlimited photos. Supports 2–3 portrait photo collage, blurred background and top-weighted Smart Crop.">Đăng nhập 1 lần trên Android để chiếu không giới hạn hàng vạn ảnh. Hỗ trợ ghép 2–3 ảnh dọc song song, nền mờ Blur và Smart Crop tránh cắt đầu người.</p>
       </div>
       <div class="card">
-        <h3>📅 Lịch iCloud &amp; Google góc trên phải</h3>
-        <p>Dán link lịch công khai (.ics) từ iPhone/iCloud hoặc Google Calendar, hỗ trợ gộp nhiều lịch cùng chấm màu phân biệt, tự cập nhật mỗi 15 phút.</p>
+        <h3 data-vi="📅 Lịch iCloud &amp; Google góc trên phải" data-en="📅 iCloud &amp; Google Calendar Overlay">📅 Lịch iCloud &amp; Google góc trên phải</h3>
+        <p data-vi="Dán link lịch công khai (.ics) từ iPhone/iCloud hoặc Google Calendar, hỗ trợ gộp nhiều lịch cùng chấm màu phân biệt, tự cập nhật mỗi 15 phút." data-en="Paste public .ics links from iCloud or Google Calendar, merge multiple calendars with color dots, auto-syncing every 15 minutes.">Dán link lịch công khai (.ics) từ iPhone/iCloud hoặc Google Calendar, hỗ trợ gộp nhiều lịch cùng chấm màu phân biệt, tự cập nhật mỗi 15 phút.</p>
       </div>
       <div class="card">
-        <h3>🌙 Lịch Âm Dương &amp; Thời tiết trực tiếp</h3>
-        <p>Tính Lịch Âm Việt Nam chuẩn xác 100% offline (đánh dấu Mùng 1, Rằm) kết hợp thời tiết theo thành phố miễn phí qua Open-Meteo.</p>
+        <h3 data-vi="🌙 Lịch Âm Dương &amp; Thời tiết trực tiếp" data-en="🌙 Lunar-Solar Calendar &amp; Live Weather">🌙 Lịch Âm Dương &amp; Thời tiết trực tiếp</h3>
+        <p data-vi="Tính Lịch Âm Việt Nam chuẩn xác 100% offline (đánh dấu Mùng 1, Rằm) kết hợp thời tiết theo thành phố miễn phí qua Open-Meteo." data-en="Accurate 100% offline Lunar calendar alongside live city weather powered by free Open-Meteo API.">Tính Lịch Âm Việt Nam chuẩn xác 100% offline (đánh dấu Mùng 1, Rằm) kết hợp thời tiết theo thành phố miễn phí qua Open-Meteo.</p>
       </div>
       <div class="card">
-        <h3>📡 Điều khiển &amp; Gửi lời nhắn qua 4G</h3>
-        <p>Mở trang Remote từ bất kỳ đâu bằng 4G/Wi-Fi để thêm Quote, đổi chủ đề, chuyển ảnh, bật chế độ ngủ hoặc đẩy lời nhắn tức thì lên khung ảnh ở nhà.</p>
+        <h3 data-vi="📡 Điều khiển &amp; Gửi lời nhắn qua 4G" data-en="📡 4G Cloud Remote &amp; Instant Messages">📡 Điều khiển &amp; Gửi lời nhắn qua 4G</h3>
+        <p data-vi="Mở trang Remote từ bất kỳ đâu bằng 4G/Wi-Fi để thêm Quote, đổi chủ đề, chuyển ảnh, bật chế độ ngủ hoặc đẩy lời nhắn tức thì lên khung ảnh ở nhà (có khóa chống dò PIN)." data-en="Control settings, quotes, themes, sleep mode or push instant messages over 4G/Wi-Fi from anywhere with PIN brute-force protection.">Mở trang Remote từ bất kỳ đâu bằng 4G/Wi-Fi để thêm Quote, đổi chủ đề, chuyển ảnh, bật chế độ ngủ hoặc đẩy lời nhắn tức thì lên khung ảnh ở nhà (có khóa chống dò PIN).</p>
       </div>
       <div class="card">
-        <h3>🎨 4 Chủ đề tương lai + Quote tự chỉnh</h3>
-        <p>Chuyển đổi Cyber HUD, Cinema Editorial, Gallery Polaroid, Zen Pure. Tự nhập danh sách câu Quote yêu thích và số giây đổi quote độc lập.</p>
+        <h3 data-vi="🎨 4 Chủ đề tương lai + Quote tự chỉnh" data-en="🎨 4 Futuristic Themes + Custom Quotes">🎨 4 Chủ đề tương lai + Quote tự chỉnh</h3>
+        <p data-vi="Chuyển đổi Cyber HUD, Cinema Editorial, Gallery Polaroid, Zen Pure. Tự nhập danh sách câu Quote yêu thích và số giây đổi quote độc lập." data-en="Switch between Cyber HUD, Cinema Editorial, Gallery Polaroid, and Zen Pure. Customize your own quote list and rotation interval.">Chuyển đổi Cyber HUD, Cinema Editorial, Gallery Polaroid, Zen Pure. Tự nhập danh sách câu Quote yêu thích và số giây đổi quote độc lập.</p>
       </div>
       <div class="card">
-        <h3>🛡️ Bền bỉ 24/7 trên máy cũ</h3>
-        <p>Chống bóng mờ màn hình (Anti Burn-in), tự dọn RAM nhẹ, khóa xoay màn hình, lịch ngủ ban đêm, tự hồi phục Wi-Fi và song ngữ Việt / Anh.</p>
+        <h3 data-vi="🛡️ Bền bỉ 24/7 trên máy cũ" data-en="🛡️ Built for 24/7 Old Devices">🛡️ Bền bỉ 24/7 trên máy cũ</h3>
+        <p data-vi="Chống bóng mờ màn hình (Anti Burn-in), tự dọn RAM nhẹ, khóa xoay màn hình, lịch ngủ ban đêm, tự hồi phục Wi-Fi và song ngữ Việt / Anh." data-en="Anti Burn-in pixel shift, periodic RAM cleanup, rotation lock, night sleep schedule, Wi-Fi auto-reconnect &amp; VI/EN bilingual UI.">Chống bóng mờ màn hình (Anti Burn-in), tự dọn RAM nhẹ, khóa xoay màn hình, lịch ngủ ban đêm, tự hồi phục Wi-Fi và song ngữ Việt / Anh.</p>
       </div>
     </div>
   </section>
 
   <section id="download" style="margin-top:46px;">
-    <h2 class="sec-title" data-i18n="dlTitle">Cài đặt cho Android cũ &amp; iPhone / iPad</h2>
+    <h2 class="sec-title" data-vi="Cài đặt cho Android cũ &amp; iPhone / iPad" data-en="Install on Old Android &amp; iPhone / iPad">Cài đặt cho Android cũ &amp; iPhone / iPad</h2>
     <div class="grid3">
       <div class="card">
-        <h3>🤖 Máy Android cũ (Android 5.0+)</h3>
-        <p>1. Tải file <b>FrameNeo_v2.0.0.apk</b> (~2.5 MB) rồi bấm cài đặt.<br/>2. Mở app, đăng nhập Google Photos 1 lần.<br/>3. Xem Mã khung ảnh trong ⚙ Cài đặt để điều khiển qua 4G.</p>
-        <div style="margin-top:12px;"><a class="pill primary" href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk" download>⬇ Tải trực tiếp FrameNeo_v2.0.0.apk</a></div>
+        <h3 data-vi="🤖 Máy Android cũ (Android 5.0+)" data-en="🤖 Old Android Devices (5.0+)">🤖 Máy Android cũ (Android 5.0+)</h3>
+        <p data-vi="1. Tải file FrameNeo_v2.0.0.apk (~2.5 MB) rồi bấm cài đặt. 2. Mở app, đăng nhập Google Photos 1 lần. 3. Xem Mã khung ảnh trong ⚙ Cài đặt để điều khiển qua 4G." data-en="1. Download FrameNeo_v2.0.0.apk (~2.5 MB) and install. 2. Sign in to Google Photos once. 3. Pair Frame Code in ⚙ Settings for 4G Remote.">1. Tải file FrameNeo_v2.0.0.apk (~2.5 MB) rồi bấm cài đặt. 2. Mở app, đăng nhập Google Photos 1 lần. 3. Xem Mã khung ảnh trong ⚙ Cài đặt để điều khiển qua 4G.</p>
+        <div style="margin-top:12px;"><a class="pill primary" href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk" download data-vi="⬇ Tải trực tiếp FrameNeo_v2.0.0.apk" data-en="⬇ Direct Download APK (2.5 MB)">⬇ Tải trực tiếp FrameNeo_v2.0.0.apk</a></div>
+        <div class="sha-box">SHA-256: 6C9E4062303B8FB427E574DF4DC142E3E40D35480BC0967C6895994EA2AD7437</div>
       </div>
       <div class="card">
-        <h3>🍎 iPhone / iPad cũ (PWA)</h3>
-        <p>1. Mở <a href="/frame.html" style="color:#22d3ee;">frameneo.cuongthethoi.com/frame.html</a> bằng Safari.<br/>2. Bấm nút <b>Chia sẻ → Thêm vào MH chính</b>.<br/>3. Vào <i>Cài đặt → Màn hình → Tự động khóa → Không</i>.</p>
+        <h3 data-vi="🍎 iPhone / iPad cũ (PWA)" data-en="🍎 Old iPhone / iPad (PWA)">🍎 iPhone / iPad cũ (PWA)</h3>
+        <p data-vi="1. Mở frameneo.cuongthethoi.com/frame.html bằng Safari. 2. Bấm Chia sẻ → Thêm vào MH chính. 3. Vào Cài đặt → Màn hình → Tự động khóa → Không." data-en="1. Open frameneo.cuongthethoi.com/frame.html in Safari. 2. Tap Share → Add to Home Screen. 3. Set Auto-Lock to Never in iOS Display settings.">1. Mở frameneo.cuongthethoi.com/frame.html bằng Safari. 2. Bấm Chia sẻ → Thêm vào MH chính. 3. Vào Cài đặt → Màn hình → Tự động khóa → Không.</p>
+        <div style="margin-top:12px;"><a class="pill" href="/frame.html" data-vi="📱 Mở FrameNeo PWA ngay →" data-en="📱 Launch FrameNeo PWA →">📱 Mở FrameNeo PWA ngay →</a></div>
       </div>
       <div class="card">
-        <h3>☕ Ủng hộ tác giả NeoC</h3>
-        <p>FrameNeo miễn phí 100%, không quảng cáo, không thu thập dữ liệu. Nếu hữu ích, anh chị có thể mời NeoC một ly cà phê tại <a href="https://bio.cuongthethoi.com" target="_blank" style="color:#f5c26b;font-weight:700;">bio.cuongthethoi.com</a>.</p>
+        <h3 data-vi="☕ Ủng hộ tác giả NeoC" data-en="☕ Support Creator NeoC">☕ Ủng hộ tác giả NeoC</h3>
+        <p data-vi="FrameNeo miễn phí 100%, không quảng cáo, không thu thập dữ liệu. Nếu hữu ích, bạn có thể mời NeoC một ly cà phê tại bio.cuongthethoi.com." data-en="FrameNeo is 100% free and ad-free. If it brings your old phone back to life, consider buying NeoC a coffee at bio.cuongthethoi.com.">FrameNeo miễn phí 100%, không quảng cáo, không thu thập dữ liệu. Nếu hữu ích, bạn có thể mời NeoC một ly cà phê tại bio.cuongthethoi.com.</p>
+        <div style="margin-top:12px;"><a class="pill" href="https://bio.cuongthethoi.com/#sec-contact" target="_blank" rel="noopener" style="border-color:var(--gold);color:var(--gold);" data-vi="☕ QR Ủng hộ (Bio NeoC)" data-en="☕ Donate QR (Bio NeoC)">☕ QR Ủng hộ (Bio NeoC)</a></div>
       </div>
     </div>
   </section>
 
   <section style="margin-top:46px;">
-    <h2 class="sec-title">Hệ sinh thái 4 phần mềm NeoC</h2>
+    <h2 class="sec-title" data-vi="Hệ sinh thái 4 phần mềm NeoC" data-en="NeoC 4-App Free Ecosystem">Hệ sinh thái 4 phần mềm NeoC</h2>
     <div class="eco-grid">
-      <a class="eco-card" href="https://frameneo.cuongthethoi.com"><b>🖼️ FrameNeo</b><span>Khung ảnh số Google Photos Sci-Fi cho Android cũ &amp; iPhone</span></a>
-      <a class="eco-card" href="https://tickneo.cuongthethoi.com" target="_blank"><b>✅ TickNeo</b><span>Nhắc việc AI &amp; quản lý công việc hằng ngày (Win/Mac/iPhone)</span></a>
-      <a class="eco-card" href="https://sweepneo.cuongthethoi.com" target="_blank"><b>🧹 SweepNeo</b><span>Dọn rác hệ thống &amp; bộ nhớ đệm AI an toàn (Win/Mac)</span></a>
-      <a class="eco-card" href="https://keepdriveneo.cuongthethoi.com" target="_blank"><b>☁️ KeepDriveNeo</b><span>Giữ tài khoản lưu trữ đám mây luôn hoạt động (Win/Mac)</span></a>
+      <a class="eco-card" href="https://frameneo.cuongthethoi.com"><b>🖼️ FrameNeo</b><span data-vi="Khung ảnh số Google Photos Sci-Fi cho Android cũ &amp; iPhone / iPad" data-en="Futuristic Google Photos smart frame for old Android &amp; iPhone / iPad">Khung ảnh số Google Photos Sci-Fi cho Android cũ &amp; iPhone / iPad</span></a>
+      <a class="eco-card" href="https://tickneo.cuongthethoi.com" target="_blank"><b>✅ TickNeo</b><span data-vi="Nhắc việc AI &amp; quản lý công việc hằng ngày (Win/Mac/iPhone)" data-en="AI task bridge &amp; daily task manager (Win/Mac/iPhone)">Nhắc việc AI &amp; quản lý công việc hằng ngày (Win/Mac/iPhone)</span></a>
+      <a class="eco-card" href="https://sweepneo.cuongthethoi.com" target="_blank"><b>🧹 SweepNeo</b><span data-vi="Dọn rác hệ thống &amp; bộ nhớ đệm AI an toàn (Win/Mac)" data-en="Safe disk &amp; AI cache cleaner (Win/Mac)">Dọn rác hệ thống &amp; bộ nhớ đệm AI an toàn (Win/Mac)</span></a>
+      <a class="eco-card" href="https://keepdriveneo.cuongthethoi.com" target="_blank"><b>☁️ KeepDriveNeo</b><span data-vi="Quản lý Google Drive &amp; Đa Cloud cục bộ (Win/Mac)" data-en="Crash-safe Google Drive &amp; Multi-Cloud manager (Win/Mac)">Quản lý Google Drive &amp; Đa Cloud cục bộ (Win/Mac)</span></a>
     </div>
   </section>
 </main>
 
+<button id="backTop" title="Lên đầu trang" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
 <footer>
   © 2026 <b>FrameNeo</b> by <a href="https://cuongthethoi.com" target="_blank">NeoC (cuongthethoi.com)</a> ·
   <a href="https://github.com/cuongneo/FrameNeo" target="_blank">GitHub</a> ·
+  <a href="https://github.com/cuongneo/FrameNeo/releases" target="_blank">Releases</a> ·
   <a href="/remote.html">Remote 4G</a> ·
   <a href="https://bio.cuongthethoi.com" target="_blank">Bio &amp; Donate</a>
 </footer>
 
 <script>
+let lang = localStorage.getItem("fn_home_lang") || "vi";
 function tickDemo() {
   const n = new Date();
+  const isEn = lang === "en";
   document.getElementById("demoTime").textContent = n.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false });
-  document.getElementById("demoSolar").textContent = n.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
-  if (window.FrameNeoLunar) document.getElementById("demoLunar").textContent = window.FrameNeoLunar.format(n, false);
+  document.getElementById("demoSolar").textContent = n.toLocaleDateString(isEn ? "en-US" : "vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+  if (window.FrameNeoLunar) document.getElementById("demoLunar").textContent = window.FrameNeoLunar.format(n, isEn);
 }
-tickDemo(); setInterval(tickDemo, 15000);
-
-let lang = localStorage.getItem("fn_home_lang") || "vi";
-const EN = {
-  navRemote: "📡 4G Remote", navPwa: "📱 iPhone / iPad PWA", navDl: "⬇ Download APK",
-  heroH1: "Turn Old Phones Into a Futuristic Google Photos Smart Frame",
-  heroP: "Auto-play your entire Google Photos library, split 2-3 portrait photos, iCloud Calendar, Lunar-Solar Calendar, Weather, Custom Quotes & 4G Cloud Remote.",
-  ctaApk: "⬇ Download FrameNeo v2.0.0 (.APK)", ctaRemote: "📡 4G / Wi-Fi Remote Control", ctaIphone: "📱 Launch on iPhone / iPad (PWA)",
-  featTitle: "FrameNeo v2.0 Highlights", dlTitle: "Install on Old Android & iPhone / iPad"
-};
 function applyLang() {
-  if (lang === "en") {
-    document.querySelectorAll("[data-i18n]").forEach(e => { const k = e.getAttribute("data-i18n"); if (EN[k]) e.textContent = EN[k]; });
-    document.getElementById("btnLang").textContent = "🇻🇳 VI";
-  }
+  const attr = lang === "en" ? "data-en" : "data-vi";
+  document.querySelectorAll("[data-vi]").forEach(el => {
+    const val = el.getAttribute(attr);
+    if (val) el.textContent = val;
+  });
+  document.getElementById("btnLang").textContent = lang === "en" ? "🇻🇳 VI" : "🇬🇧 EN";
+  tickDemo();
 }
 document.getElementById("btnLang").onclick = () => {
-  localStorage.setItem("fn_home_lang", lang === "vi" ? "en" : "vi");
-  location.reload();
+  lang = lang === "vi" ? "en" : "vi";
+  localStorage.setItem("fn_home_lang", lang);
+  applyLang();
 };
+window.addEventListener("scroll", () => {
+  document.getElementById("backTop").style.display = window.scrollY > 360 ? "flex" : "none";
+});
 applyLang();
+setInterval(tickDemo, 15000);
 </script>
 </body>
 </html>

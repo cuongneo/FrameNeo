@@ -338,8 +338,9 @@ function showMsg(id, text, isErr) {
   el.style.display = "block";
 }
 
-// Khôi phục mã đã lưu
-const savedCode = localStorage.getItem("fn_code") || "";
+// Khôi phục mã đã lưu (ưu tiên tham số ?code= trên URL để bookmark 1 chạm)
+const urlCode = new URLSearchParams(location.search).get("code");
+const savedCode = (urlCode || localStorage.getItem("fn_code") || "").toUpperCase();
 const savedPin = localStorage.getItem("fn_pin") || "1234";
 if (savedCode) document.getElementById("inCode").value = savedCode;
 document.getElementById("inPin").value = savedPin;
