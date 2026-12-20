@@ -284,6 +284,7 @@
         <label class="chk"><input type="checkbox" id="cfgCal" checked /> <span data-i18n="cCal">Hiện bảng Lịch iCloud góc phải</span></label>
         <label class="chk"><input type="checkbox" id="cfgQuoteShow" checked /> <span data-i18n="cQuote">Hiện thanh câu Quote</span></label>
         <label class="chk"><input type="checkbox" id="cfgBurnIn" checked /> <span data-i18n="cBurn">Chống bóng mờ (Anti Burn-in)</span></label>
+        <label class="chk"><input type="checkbox" id="cfgPowerSave" checked /> <span data-i18n="cPower">Tiết kiệm pin khi rút sạc / cúp điện</span></label>
         <label class="chk"><input type="checkbox" id="cfgNight" /> <span data-i18n="cNight">Bật hẹn giờ ngủ ban đêm</span></label>
       </div>
 
@@ -413,6 +414,7 @@ function fillForm(c) {
   document.getElementById("cfgCal").checked = c.showCalendar !== false;
   document.getElementById("cfgQuoteShow").checked = c.showQuotes !== false;
   document.getElementById("cfgBurnIn").checked = c.antiBurnIn !== false;
+  document.getElementById("cfgPowerSave").checked = c.smartPowerSave !== false;
   document.getElementById("cfgNight").checked = !!c.nightEnabled;
 }
 
@@ -469,6 +471,7 @@ document.getElementById("btnSaveCfg").onclick = async () => {
     showCalendar: document.getElementById("cfgCal").checked,
     showQuotes: document.getElementById("cfgQuoteShow").checked,
     antiBurnIn: document.getElementById("cfgBurnIn").checked,
+    smartPowerSave: document.getElementById("cfgPowerSave").checked,
     nightEnabled: document.getElementById("cfgNight").checked
   };
   try {
