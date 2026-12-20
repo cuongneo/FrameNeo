@@ -185,8 +185,26 @@
       </div>
 
       <div style="margin-top:10px;">
-        <label data-i18n="lblKeyword">Lọc chiếu theo Từ khóa / Người / Địa điểm trên Google Photos (Android)</label>
-        <input id="cfgKeyword" type="text" placeholder="VD: Đà Lạt, biển, sinh nhật... (để trống = toàn bộ ảnh)" />
+        <label data-i18n="lblKeyword">Lệnh lọc / Random tùy chỉnh trên Google Photos (Android — mỗi dòng 1 lệnh, để trống = toàn bộ ảnh)</label>
+        <textarea id="cfgKeyword" rows="3" placeholder="VD mỗi dòng 1 lệnh:&#10;May 2023&#10;2022&#10;Da Lat&#10;December 21"></textarea>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;line-height:1.5;">
+          💡 <b>Cách viết lệnh (dùng dấu cách, không cần dấu +):</b>
+          Theo năm: <code>2024</code>, <code>2022</code> ·
+          Tháng + năm: <code>May 2023</code>, <code>October 2021</code> ·
+          Đúng 1 ngày các năm: <code>December 21</code> ·
+          Địa điểm/chủ đề: <code>Hanoi</code>, <code>Da Lat</code>, <code>beach</code>, <code>birthday</code>.
+          Nhập nhiều dòng + bật Trộn ngẫu nhiên = tự xoay vòng random qua từng dòng.
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label data-i18n="lblRandomMode">Kiểu Random (Android)</label>
+        <select id="cfgRandomMode">
+          <option value="auto_years">Đa năm cân bằng (20% mới · 80% rải đều 10 năm)</option>
+          <option value="recent_bias">Ưu tiên ảnh gần đây (60% năm nay · 40% năm cũ)</option>
+          <option value="old_memories">Chuyên lục kỷ niệm cũ (các năm trước)</option>
+          <option value="custom_queries">Theo danh sách lệnh tự nhập bên trên</option>
+        </select>
       </div>
 
       <div class="grid2" style="margin-top:10px;">
@@ -393,6 +411,7 @@ function fillForm(c) {
   document.getElementById("cfgTheme").value = c.theme || "frameneo";
   document.getElementById("cfgSharedUrl").value = c.sharedUrl || "";
   document.getElementById("cfgKeyword").value = c.searchKeyword || "";
+  document.getElementById("cfgRandomMode").value = c.randomMode || "auto_years";
   document.getElementById("cfgCollage").value = String(c.portraitCollage || 2);
   document.getElementById("cfgFit").value = c.fitMode || "smart_fill";
   document.getElementById("cfgInterval").value = c.intervalSec || 12;
@@ -449,6 +468,7 @@ document.getElementById("btnSaveCfg").onclick = async () => {
     theme: document.getElementById("cfgTheme").value,
     sharedUrl: document.getElementById("cfgSharedUrl").value.trim(),
     searchKeyword: document.getElementById("cfgKeyword").value.trim(),
+    randomMode: document.getElementById("cfgRandomMode").value,
     onThisDay: document.getElementById("cfgOnThisDay").checked,
     smartVideoAudio: document.getElementById("cfgSmartAudio").checked,
     showPhotoMeta: document.getElementById("cfgPhotoMeta").checked,
