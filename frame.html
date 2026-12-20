@@ -405,7 +405,7 @@ async function pollCloud(forceAll) {
 if (!localStorage.getItem("fn_pwa_code")) openSetup();
 else pollCloud(true);
 setInterval(updateClock, 15000);
-setInterval(() => pollCloud(false), 8000);
+setInterval(() => pollCloud(false), 30000);
 setInterval(() => { refreshCalendar(); refreshWeather(); }, 15 * 60 * 1000);
 setInterval(() => {
   if (cfg.antiBurnIn) {

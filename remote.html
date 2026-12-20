@@ -138,7 +138,7 @@
       <div class="grid2">
         <div>
           <label data-i18n="lblSender">Người gửi</label>
-          <input id="inMsgSender" type="text" value="Bố / Anh NeoC" />
+          <input id="inMsgSender" type="text" placeholder="VD: Gia đình" />
         </div>
         <div>
           <label data-i18n="lblDuration">Hiện trong bao nhiêu phút</label>
@@ -450,7 +450,7 @@ document.getElementById("btnSaveCfg").onclick = async () => {
       body: JSON.stringify({ code, pin, config })
     });
     const d = await r.json();
-    showMsg("saveStatus", d.ok ? (lang === "en" ? "Saved! Frame updates in ~8 seconds." : "Đã lưu! Khung ảnh sẽ tự cập nhật sau ~8 giây.") : (d.error || "Error"), !d.ok);
+    showMsg("saveStatus", d.ok ? (lang === "en" ? "Saved! Frame updates in ~30 seconds." : "Đã lưu! Khung ảnh sẽ tự cập nhật sau ~30 giây.") : (d.error || "Error"), !d.ok);
   } catch (e) {
     showMsg("saveStatus", "Lỗi: " + e.message, true);
   }
