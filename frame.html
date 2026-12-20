@@ -85,11 +85,22 @@
     #msgSender { font-size: 11px; color: #ccfbf1; font-weight: 700; letter-spacing: 0.8px; }
     #msgText { font-size: 18px; font-weight: 700; color: #fff; margin-top: 2px; }
 
-    /* Góc trên phải: Lịch iCloud */
+    /* Góc trên phải: Lịch iCloud (có nút thu gọn/mở rộng & vuốt cuộn dọc) */
     #calBox {
-      position: absolute; top: 16px; right: 16px; width: 270px; max-width: 44vw; display: none;
+      position: absolute; top: 16px; right: 16px; width: 278px; max-width: 46vw; display: none;
+      pointer-events: auto;
     }
-    #calHeader { font-size: calc(11px * var(--scale)); color: #67e8f9; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+    #calHeaderRow {
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none;
+    }
+    #calHeader { font-size: calc(11px * var(--scale)); color: #67e8f9; font-weight: 700; letter-spacing: 1px; }
+    #calToggle { font-size: 14px; color: #e7c685; padding: 0 4px; font-weight: 700; }
+    #calList {
+      margin-top: 6px; max-height: 220px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+    #calList::-webkit-scrollbar { width: 4px; }
+    #calList::-webkit-scrollbar-thumb { background: rgba(212,168,95,0.45); border-radius: 4px; }
     .cal-item { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; }
     .cal-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
     .cal-title { font-size: calc(13px * var(--scale)); color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
@@ -160,7 +171,10 @@
     <div id="msgText"></div>
   </div>
   <div id="calBox" class="hud-box">
-    <div id="calHeader">📅 LỊCH SẮP TỚI</div>
+    <div id="calHeaderRow">
+      <div id="calHeader">📅 LỊCH SẮP TỚI</div>
+      <div id="calToggle">▾</div>
+    </div>
     <div id="calList"></div>
   </div>
   <div id="clockBox" class="hud-box">
@@ -225,6 +239,14 @@ function openSetup() {
   document.getElementById("mAlbum").value = cfg.sharedUrl || "";
   document.getElementById("setupModal").style.display = "flex";
 }
+
+let calCollapsed = false;
+document.getElementById("calHeaderRow").onclick = (e) => {
+  e.stopPropagation();
+  calCollapsed = !calCollapsed;
+  document.getElementById("calList").style.display = calCollapsed ? "none" : "block";
+  document.getElementById("calToggle").textContent = calCollapsed ? "▸" : "▾";
+};
 
 function toggleCtrl() {
   const b = document.getElementById("ctrlBar");
@@ -363,7 +385,7 @@ async function refreshCalendar() {
       list.innerHTML = `<div class="cal-meta">${cfg.language === "en" ? "No upcoming events" : "Không có sự kiện sắp tới"}</div>`;
       return;
     }
-    list.innerHTML = d.events.slice(0, 6).map(e => `
+    list.innerHTML = d.events.slice(0, 30).map(e => `
       <div class="cal-item">
         <span class="cal-dot" style="background:${DOT_COLORS[e.colorIndex % DOT_COLORS.length]}"></span>
         <div>

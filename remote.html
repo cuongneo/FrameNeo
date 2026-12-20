@@ -186,11 +186,11 @@
 
       <div class="grid2" style="margin-top:10px;">
         <div>
-          <label data-i18n="lblCollage">Hiển thị ảnh dọc trên màn ngang</label>
-          <select id="cfgCollage">
-            <option value="1">1 ảnh + Nền mờ Blur</option>
-            <option value="2">Ghép 2 ảnh dọc song song</option>
-            <option value="3">Ghép 3 ảnh dọc song song</option>
+          <label data-i18n="lblMediaFilter">Loại nội dung trình chiếu (Android)</label>
+          <select id="cfgMediaFilter">
+            <option value="photos_only">Chỉ chiếu ảnh (mượt máy cũ)</option>
+            <option value="videos_only">Chỉ chiếu video</option>
+            <option value="both">Cả ảnh và video</option>
           </select>
         </div>
         <div>
@@ -200,6 +200,15 @@
             <option value="contain_blur">Vừa khung + Nền mờ Blur</option>
           </select>
         </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label data-i18n="lblCollage">Hiển thị ảnh dọc trên màn ngang</label>
+        <select id="cfgCollage">
+          <option value="1">1 ảnh + Nền mờ Blur</option>
+          <option value="2">Ghép 2 ảnh dọc song song</option>
+          <option value="3">Ghép 3 ảnh dọc song song</option>
+        </select>
       </div>
 
       <div class="grid2" style="margin-top:10px;">
@@ -262,8 +271,7 @@
       </div>
 
       <div class="checks">
-        <label class="chk"><input type="checkbox" id="cfgShuffle" /> <span data-i18n="cShuffle">Trộn ngẫu nhiên ảnh</span></label>
-        <label class="chk"><input type="checkbox" id="cfgSkipVideo" checked /> <span data-i18n="cSkip">Bỏ qua Video</span></label>
+        <label class="chk"><input type="checkbox" id="cfgShuffle" /> <span data-i18n="cShuffle">Trộn ngẫu nhiên (quét cả ảnh/video cũ lâu năm)</span></label>
         <label class="chk"><input type="checkbox" id="cfgClock" checked /> <span data-i18n="cClock">Hiện Đồng hồ, Âm lịch &amp; Thời tiết</span></label>
         <label class="chk"><input type="checkbox" id="cfgCal" checked /> <span data-i18n="cCal">Hiện bảng Lịch iCloud góc phải</span></label>
         <label class="chk"><input type="checkbox" id="cfgQuoteShow" checked /> <span data-i18n="cQuote">Hiện thanh câu Quote</span></label>
@@ -388,7 +396,7 @@ function fillForm(c) {
   document.getElementById("cfgNightStart").value = c.nightStartHour ?? 23;
   document.getElementById("cfgNightEnd").value = c.nightEndHour ?? 6;
   document.getElementById("cfgShuffle").checked = !!c.shuffle;
-  document.getElementById("cfgSkipVideo").checked = c.skipVideo !== false;
+  document.getElementById("cfgMediaFilter").value = c.mediaFilter || (c.skipVideo === false ? "both" : "photos_only");
   document.getElementById("cfgClock").checked = c.showClock !== false;
   document.getElementById("cfgCal").checked = c.showCalendar !== false;
   document.getElementById("cfgQuoteShow").checked = c.showQuotes !== false;
@@ -439,7 +447,8 @@ document.getElementById("btnSaveCfg").onclick = async () => {
     nightStartHour: Number(document.getElementById("cfgNightStart").value) || 23,
     nightEndHour: Number(document.getElementById("cfgNightEnd").value) || 6,
     shuffle: document.getElementById("cfgShuffle").checked,
-    skipVideo: document.getElementById("cfgSkipVideo").checked,
+    mediaFilter: document.getElementById("cfgMediaFilter").value,
+    skipVideo: document.getElementById("cfgMediaFilter").value === "photos_only",
     showClock: document.getElementById("cfgClock").checked,
     showCalendar: document.getElementById("cfgCal").checked,
     showQuotes: document.getElementById("cfgQuoteShow").checked,
