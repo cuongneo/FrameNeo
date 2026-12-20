@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameNeo Remote — Điều khiển Khung Ảnh qua 4G / Wi-Fi</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(34, 211, 238, 0.25);
+      --cyan: #22d3ee;
+      --violet: #818cf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(34,211,238,0.12), transparent 45%),
+                  radial-gradient(circle at 85% 90%, rgba(99,102,241,0.15), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 18px; border-radius: 16px;
+      background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .brand h1 { font-size: 18px; letter-spacing: 0.4px; }
+    .brand small { color: var(--cyan); font-size: 12px; display: block; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-sm, a.btn-sm {
+      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.14);
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; cursor: pointer; text-decoration: none;
+    }
+    .btn-sm:hover { border-color: var(--cyan); }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .card h2 { font-size: 14px; color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%; background: rgba(2, 6, 23, 0.78); color: #fff;
+      border: 1px solid rgba(148,163,184,0.28); border-radius: 10px;
+      padding: 10px 12px; font-size: 14px; outline: none; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    textarea { resize: vertical; min-height: 78px; line-height: 1.5; }
+    .btn {
+      background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff;
+      border: none; padding: 11px 18px; border-radius: 12px; font-size: 14px;
+      font-weight: 600; cursor: pointer; width: 100%;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; }
+    .cmd-btn {
+      background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.3);
+      color: #e0f2fe; padding: 10px; border-radius: 11px; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .cmd-btn:hover { background: rgba(34,211,238,0.22); }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    @media (max-width: 560px) { .checks { grid-template-columns: 1fr; } }
+    .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e2e8f0; cursor: pointer; }
+    .chk input { width: 17px; height: 17px; accent-color: var(--cyan); }
+    .status {
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-top: 10px;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #a7f3d0;
+      display: none;
+    }
+    .status.err { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4); color: #fecaca; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="/icon-192.png" alt="FrameNeo" />
+      <div>
+        <h1>FrameNeo Remote</h1>
+        <small data-i18n="sub">Điều khiển khung ảnh qua 4G / Wi-Fi mọi lúc mọi nơi</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-sm" id="btnLang">VI / EN</button>
+      <a class="btn-sm" href="/" data-i18n="home">Trang chủ</a>
+    </div>
+  </header>
+
+  <!-- Ghép đôi Mã khung ảnh + PIN -->
+  <div class="card">
+    <h2 data-i18n="connectTitle">1. Kết nối khung ảnh (Android &amp; iPhone 8 Plus)</h2>
+    <div class="grid2">
+      <div>
+        <label data-i18n="lblCode">Mã khung ảnh (xem trong app FrameNeo)</label>
+        <input id="inCode" type="text" placeholder="VD: FN-8K2P" />
+      </div>
+      <div>
+        <label data-i18n="lblPin">Mã PIN bảo mật (mặc định: 1234)</label>
+        <input id="inPin" type="password" value="1234" placeholder="1234" />
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn" id="btnConnect" data-i18n="btnConnect">🔌 Kết nối &amp; Tải cấu hình hiện tại</button>
+    </div>
+    <div id="connStatus" class="status"></div>
+  </div>
+
+  <div id="remoteWorkspace" class="hidden">
+    <!-- Điều khiển tức thì -->
+    <div class="card">
+      <h2 data-i18n="quickTitle">2. Điều khiển tức thì</h2>
+      <div class="btn-row">
+        <button class="cmd-btn" onclick="sendCmd('prev')" data-i18n="cmdPrev">⏮ Ảnh trước</button>
+        <button class="cmd-btn" onclick="sendCmd('play')" data-i18n="cmdPlay">▶ Tiếp tục</button>
+        <button class="cmd-btn" onclick="sendCmd('pause')" data-i18n="cmdPause">⏸ Giữ ảnh này</button>
+        <button class="cmd-btn" onclick="sendCmd('next')" data-i18n="cmdNext">⏭ Ảnh tiếp</button>
+        <button class="cmd-btn" onclick="sendCmd('toggle_night')" data-i18n="cmdNight">🌙 Ngủ / Thức</button>
+        <button class="cmd-btn" onclick="sendCmd('reload')" data-i18n="cmdReload">🔄 Tải lại</button>
+      </div>
+    </div>
+
+    <!-- Gửi lời nhắn tức thì lên khung ảnh ở nhà -->
+    <div class="card">
+      <h2 data-i18n="msgTitle">3. Gửi lời nhắn tức thì lên khung ảnh ở nhà</h2>
+      <div class="grid2">
+        <div>
+          <label data-i18n="lblSender">Người gửi</label>
+          <input id="inMsgSender" type="text" value="Bố / Anh NeoC" />
+        </div>
+        <div>
+          <label data-i18n="lblDuration">Hiện trong bao nhiêu phút</label>
+          <input id="inMsgMin" type="number" value="60" min="1" max="720" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label data-i18n="lblMsgText">Nội dung lời nhắn (để trống để xóa thông báo đang hiện)</label>
+        <input id="inMsgText" type="text" placeholder="VD: Tối nay 7h anh về ăn cơm nhé!" />
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn" id="btnSendMsg" data-i18n="btnSendMsg">📡 Đẩy lời nhắn lên khung ảnh ngay</button>
+      </div>
+    </div>
+
+    <!-- Cấu hình đầy đủ -->
+    <div class="card">
+      <h2 data-i18n="cfgTitle">4. Cấu hình Lịch iCloud, Quote, Giao diện &amp; Ảnh</h2>
+
+      <div class="grid2">
+        <div>
+          <label data-i18n="lblSource">Nguồn ảnh (Android hỗ trợ cả 3; iPhone dùng Link Album)</label>
+          <select id="cfgSource">
+            <option value="0">Toàn bộ Google Photos (Android)</option>
+            <option value="1">Ảnh Yêu thích Google Photos (Android)</option>
+            <option value="2">Link Album chia sẻ (Android &amp; iPhone 8 Plus)</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lblTheme">Chủ đề bày trí (Theme)</label>
+          <select id="cfgTheme">
+            <option value="cyber_hud">Cyber HUD (Viễn tưởng tối giản)</option>
+            <option value="cinema">Cinema Editorial (Tạp chí điện ảnh)</option>
+            <option value="polaroid">Gallery Polaroid (Khung nghệ thuật)</option>
+            <option value="zen">Zen Pure (Tối giản tuyệt đối)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label data-i18n="lblAlbum">Link Album chia sẻ Google Photos</label>
+        <input id="cfgSharedUrl" type="text" placeholder="https://photos.app.goo.gl/..." />
+      </div>
+
+      <div class="grid2" style="margin-top:10px;">
+        <div>
+          <label data-i18n="lblCollage">Hiển thị ảnh dọc trên màn ngang</label>
+          <select id="cfgCollage">
+            <option value="1">1 ảnh + Nền mờ Blur</option>
+            <option value="2">Ghép 2 ảnh dọc song song</option>
+            <option value="3">Ghép 3 ảnh dọc song song</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lblFit">Chế độ khung hình</label>
+          <select id="cfgFit">
+            <option value="smart_fill">Fill kín + Smart Crop (tránh cắt đầu)</option>
+            <option value="contain_blur">Vừa khung + Nền mờ Blur</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:10px;">
+        <div>
+          <label data-i18n="lblInterval">Thời gian chuyển ảnh (giây)</label>
+          <input id="cfgInterval" type="number" min="3" max="3600" value="12" />
+        </div>
+        <div>
+          <label data-i18n="lblQuoteInt">Thời gian tự đổi câu Quote (giây)</label>
+          <input id="cfgQuoteInt" type="number" min="4" max="3600" value="20" />
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label data-i18n="lblCalUrls">Link Lịch iCloud / Google Calendar (.ics — mỗi dòng 1 link)</label>
+        <textarea id="cfgCalUrls" placeholder="webcal://pXX-caldav.icloud.com/published/2/..."></textarea>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label data-i18n="lblQuotes">Danh sách câu Quote tự chỉnh (mỗi dòng 1 câu)</label>
+        <textarea id="cfgQuotes"></textarea>
+      </div>
+
+      <div class="grid2" style="margin-top:10px;">
+        <div>
+          <label data-i18n="lblCity">Thành phố thời tiết</label>
+          <input id="cfgCity" type="text" value="Hanoi" />
+        </div>
+        <div>
+          <label data-i18n="lblRot">Khóa xoay màn hình (Android)</label>
+          <select id="cfgRot">
+            <option value="auto">Tự động</option>
+            <option value="landscape">Khóa Ngang</option>
+            <option value="landscape_rev">Khóa Ngang đảo ngược</option>
+            <option value="portrait">Khóa Dọc</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:10px;">
+        <div>
+          <label data-i18n="lblScale">Cỡ chữ lớp phủ (80 – 130%)</label>
+          <input id="cfgScale" type="number" min="80" max="130" value="100" />
+        </div>
+        <div>
+          <label data-i18n="lblGlass">Độ mờ nền kính (10 – 80%)</label>
+          <input id="cfgGlass" type="number" min="10" max="80" value="45" />
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:10px;">
+        <div>
+          <label data-i18n="lblNightStart">Giờ bắt đầu ngủ đêm (0–23)</label>
+          <input id="cfgNightStart" type="number" min="0" max="23" value="23" />
+        </div>
+        <div>
+          <label data-i18n="lblNightEnd">Giờ thức dậy (0–23)</label>
+          <input id="cfgNightEnd" type="number" min="0" max="23" value="6" />
+        </div>
+      </div>
+
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="cfgShuffle" /> <span data-i18n="cShuffle">Trộn ngẫu nhiên ảnh</span></label>
+        <label class="chk"><input type="checkbox" id="cfgSkipVideo" checked /> <span data-i18n="cSkip">Bỏ qua Video</span></label>
+        <label class="chk"><input type="checkbox" id="cfgClock" checked /> <span data-i18n="cClock">Hiện Đồng hồ, Âm lịch &amp; Thời tiết</span></label>
+        <label class="chk"><input type="checkbox" id="cfgCal" checked /> <span data-i18n="cCal">Hiện bảng Lịch iCloud góc phải</span></label>
+        <label class="chk"><input type="checkbox" id="cfgQuoteShow" checked /> <span data-i18n="cQuote">Hiện thanh câu Quote</span></label>
+        <label class="chk"><input type="checkbox" id="cfgBurnIn" checked /> <span data-i18n="cBurn">Chống bóng mờ (Anti Burn-in)</span></label>
+        <label class="chk"><input type="checkbox" id="cfgNight" /> <span data-i18n="cNight">Bật hẹn giờ ngủ ban đêm</span></label>
+      </div>
+
+      <div style="margin-top:16px;">
+        <button class="btn" id="btnSaveCfg" data-i18n="btnSave">💾 Lưu &amp; Đẩy cấu hình xuống khung ảnh (4G/Wi-Fi)</button>
+      </div>
+      <div id="saveStatus" class="status"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORKER = "https://frameneo-remote.neocnt.workers.dev";
+let lang = localStorage.getItem("fn_lang") || "vi";
+
+const I18N = {
+  en: {
+    sub: "Control your photo frame over 4G / Wi-Fi anywhere",
+    home: "Home",
+    connectTitle: "1. Connect Frame (Android & iPhone 8 Plus)",
+    lblCode: "Frame Code (shown inside FrameNeo app)",
+    lblPin: "Security PIN (default: 1234)",
+    btnConnect: "🔌 Connect & Load Config",
+    quickTitle: "2. Instant Controls",
+    cmdPrev: "⏮ Previous", cmdPlay: "▶ Play", cmdPause: "⏸ Hold Photo",
+    cmdNext: "⏭ Next", cmdNight: "🌙 Sleep / Wake", cmdReload: "🔄 Reload",
+    msgTitle: "3. Send Instant Message to Home Frame",
+    lblSender: "Sender Name", lblDuration: "Display duration (minutes)",
+    lblMsgText: "Message content (leave empty to clear)",
+    btnSendMsg: "📡 Push Message to Frame Now",
+    cfgTitle: "4. iCloud Calendar, Quotes, Theme & Photo Settings",
+    lblSource: "Photo Source", lblTheme: "Layout Theme",
+    lblAlbum: "Google Photos Shared Album Link",
+    lblCollage: "Portrait Photos Layout", lblFit: "Fit Mode",
+    lblInterval: "Photo Interval (sec)", lblQuoteInt: "Quote Interval (sec)",
+    lblCalUrls: "iCloud / Google Calendar Links (.ics — 1 per line)",
+    lblQuotes: "Custom Quotes (1 per line)", lblCity: "Weather City",
+    lblRot: "Screen Rotation Lock", lblScale: "Overlay Text Scale (80–130%)",
+    lblGlass: "Glass Opacity (10–80%)", lblNightStart: "Night Sleep Start Hour",
+    lblNightEnd: "Wake Up Hour",
+    cShuffle: "Shuffle photos", cSkip: "Skip videos",
+    cClock: "Show Clock, Lunar & Weather", cCal: "Show iCloud Calendar",
+    cQuote: "Show Quotes bar", cBurn: "Anti Burn-in Pixel Shift",
+    cNight: "Enable Night Sleep Schedule",
+    btnSave: "💾 Save & Sync to Frame over 4G/Wi-Fi"
+  }
+};
+
+function applyLang() {
+  if (lang === "en") {
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N.en[k]) el.textContent = I18N.en[k];
+    });
+  }
+  document.getElementById("btnLang").textContent = lang === "en" ? "🇻🇳 Tiếng Việt" : "🇬🇧 English";
+}
+document.getElementById("btnLang").onclick = () => {
+  lang = lang === "vi" ? "en" : "vi";
+  localStorage.setItem("fn_lang", lang);
+  location.reload();
+};
+applyLang();
+
+function showMsg(id, text, isErr) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "status" + (isErr ? " err" : "");
+  el.style.display = "block";
+}
+
+// Khôi phục mã đã lưu
+const savedCode = localStorage.getItem("fn_code") || "";
+const savedPin = localStorage.getItem("fn_pin") || "1234";
+if (savedCode) document.getElementById("inCode").value = savedCode;
+document.getElementById("inPin").value = savedPin;
+
+async function connectFrame() {
+  const code = document.getElementById("inCode").value.trim().toUpperCase();
+  const pin = document.getElementById("inPin").value.trim();
+  if (code.length < 4 || pin.length < 4) {
+    showMsg("connStatus", lang === "en" ? "Enter Frame Code and PIN (min 4 chars)." : "Nhập Mã khung ảnh và PIN (tối thiểu 4 ký tự).", true);
+    return;
+  }
+  try {
+    const r = await fetch(`${WORKER}/api/config?code=${encodeURIComponent(code)}&pin=${encodeURIComponent(pin)}`);
+    const data = await r.json();
+    if (!data.ok) {
+      showMsg("connStatus", data.error || "Error", true);
+      return;
+    }
+    localStorage.setItem("fn_code", code);
+    localStorage.setItem("fn_pin", pin);
+    fillForm(data.config);
+    document.getElementById("remoteWorkspace").classList.remove("hidden");
+    showMsg("connStatus", (lang === "en" ? "Connected to frame " : "Đã kết nối khung ảnh ") + code + "!", false);
+  } catch (e) {
+    showMsg("connStatus", "Lỗi mạng: " + e.message, true);
+  }
+}
+
+function fillForm(c) {
+  if (!c) return;
+  document.getElementById("cfgSource").value = String(c.sourceMode ?? 0);
+  document.getElementById("cfgTheme").value = c.theme || "cyber_hud";
+  document.getElementById("cfgSharedUrl").value = c.sharedUrl || "";
+  document.getElementById("cfgCollage").value = String(c.portraitCollage || 2);
+  document.getElementById("cfgFit").value = c.fitMode || "smart_fill";
+  document.getElementById("cfgInterval").value = c.intervalSec || 12;
+  document.getElementById("cfgQuoteInt").value = c.quoteIntervalSec || 20;
+  document.getElementById("cfgCalUrls").value = (c.calendarUrls || []).join("\n");
+  document.getElementById("cfgQuotes").value = (c.quotes || []).join("\n");
+  document.getElementById("cfgCity").value = c.weatherCity || "Hanoi";
+  document.getElementById("cfgRot").value = c.rotationLock || "auto";
+  document.getElementById("cfgScale").value = c.overlayScale || 100;
+  document.getElementById("cfgGlass").value = c.glassOpacity || 45;
+  document.getElementById("cfgNightStart").value = c.nightStartHour ?? 23;
+  document.getElementById("cfgNightEnd").value = c.nightEndHour ?? 6;
+  document.getElementById("cfgShuffle").checked = !!c.shuffle;
+  document.getElementById("cfgSkipVideo").checked = c.skipVideo !== false;
+  document.getElementById("cfgClock").checked = c.showClock !== false;
+  document.getElementById("cfgCal").checked = c.showCalendar !== false;
+  document.getElementById("cfgQuoteShow").checked = c.showQuotes !== false;
+  document.getElementById("cfgBurnIn").checked = c.antiBurnIn !== false;
+  document.getElementById("cfgNight").checked = !!c.nightEnabled;
+}
+
+async function sendCmd(action) {
+  const code = localStorage.getItem("fn_code"), pin = localStorage.getItem("fn_pin");
+  const r = await fetch(`${WORKER}/api/command`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, pin, action })
+  });
+  const d = await r.json();
+  showMsg("connStatus", d.ok ? ((lang === "en" ? "Sent command: " : "Đã gửi lệnh: ") + action) : (d.error || "Error"), !d.ok);
+}
+
+document.getElementById("btnSendMsg").onclick = async () => {
+  const code = localStorage.getItem("fn_code"), pin = localStorage.getItem("fn_pin");
+  const text = document.getElementById("inMsgText").value.trim();
+  const sender = document.getElementById("inMsgSender").value.trim();
+  const minutes = Number(document.getElementById("inMsgMin").value) || 60;
+  const r = await fetch(`${WORKER}/api/command`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, pin, action: "message", text, sender, minutes })
+  });
+  const d = await r.json();
+  showMsg("connStatus", d.ok ? (text ? "Đã đẩy lời nhắn lên khung ảnh!" : "Đã xóa lời nhắn trên khung ảnh!") : (d.error || "Error"), !d.ok);
+};
+
+document.getElementById("btnSaveCfg").onclick = async () => {
+  const code = localStorage.getItem("fn_code"), pin = localStorage.getItem("fn_pin");
+  const config = {
+    language: lang,
+    sourceMode: Number(document.getElementById("cfgSource").value),
+    theme: document.getElementById("cfgTheme").value,
+    sharedUrl: document.getElementById("cfgSharedUrl").value.trim(),
+    portraitCollage: Number(document.getElementById("cfgCollage").value),
+    fitMode: document.getElementById("cfgFit").value,
+    intervalSec: Number(document.getElementById("cfgInterval").value) || 12,
+    quoteIntervalSec: Number(document.getElementById("cfgQuoteInt").value) || 20,
+    calendarUrls: document.getElementById("cfgCalUrls").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+    quotes: document.getElementById("cfgQuotes").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+    weatherCity: document.getElementById("cfgCity").value.trim() || "Hanoi",
+    rotationLock: document.getElementById("cfgRot").value,
+    overlayScale: Number(document.getElementById("cfgScale").value) || 100,
+    glassOpacity: Number(document.getElementById("cfgGlass").value) || 45,
+    nightStartHour: Number(document.getElementById("cfgNightStart").value) || 23,
+    nightEndHour: Number(document.getElementById("cfgNightEnd").value) || 6,
+    shuffle: document.getElementById("cfgShuffle").checked,
+    skipVideo: document.getElementById("cfgSkipVideo").checked,
+    showClock: document.getElementById("cfgClock").checked,
+    showCalendar: document.getElementById("cfgCal").checked,
+    showQuotes: document.getElementById("cfgQuoteShow").checked,
+    antiBurnIn: document.getElementById("cfgBurnIn").checked,
+    nightEnabled: document.getElementById("cfgNight").checked
+  };
+  try {
+    const r = await fetch(`${WORKER}/api/config`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code, pin, config })
+    });
+    const d = await r.json();
+    showMsg("saveStatus", d.ok ? (lang === "en" ? "Saved! Frame updates in ~8 seconds." : "Đã lưu! Khung ảnh sẽ tự cập nhật sau ~8 giây.") : (d.error || "Error"), !d.ok);
+  } catch (e) {
+    showMsg("saveStatus", "Lỗi: " + e.message, true);
+  }
+};
+
+document.getElementById("btnConnect").onclick = connectFrame;
+</script>
+</body>
+</html>

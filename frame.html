@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FrameNeo" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <title>FrameNeo — Khung Ảnh Thông Minh (iPhone / Web PWA)</title>
+  <script src="/lunar.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden; background: #050811; color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #stage { position: fixed; inset: 0; background: #050811; }
+    #blurBg {
+      position: absolute; inset: -30px; background-size: cover; background-position: center;
+      filter: blur(26px) brightness(0.45); transform: scale(1.08); transition: background-image 0.8s ease;
+    }
+    #collage {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: padding 0.4s ease;
+    }
+    .slot {
+      flex: 1; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .slot img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+      transition: opacity 0.7s ease;
+    }
+    .contain-mode .slot img { object-fit: contain; object-position: center; }
+    .theme-polaroid #collage { padding: 28px; gap: 18px; }
+    .theme-polaroid .slot {
+      background: #f1f5f9; padding: 12px 12px 34px 12px; border-radius: 6px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.65); max-height: 86vh;
+    }
+
+    /* HUD Overlay */
+    #hud {
+      position: fixed; inset: 0; pointer-events: none; transition: transform 0.8s ease;
+      --glass-alpha: 0.48; --scale: 1;
+    }
+    .hud-box {
+      background: rgba(11, 18, 32, var(--glass-alpha));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 16px; padding: 12px 16px;
+    }
+    .theme-cinema .hud-box { background: rgba(5, 8, 17, 0.25); border-color: transparent; }
+    .theme-zen #calBox, .theme-zen #quoteBox, .theme-zen #weatherRow, .theme-zen #lunarRow { display: none !important; }
+    .theme-zen .hud-box { background: rgba(5, 8, 17, 0.25); border-color: transparent; }
+
+    /* Lời nhắn từ xa 4G */
+    #msgBox {
+      position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, rgba(14,116,144,0.92), rgba(79,70,229,0.92));
+      border: 1.5px solid rgba(103,232,249,0.75); border-radius: 16px;
+      padding: 10px 20px; max-width: 82vw; text-align: center; display: none;
+      box-shadow: 0 10px 30px rgba(6,182,212,0.35);
+    }
+    #msgSender { font-size: 11px; color: #ccfbf1; font-weight: 700; letter-spacing: 0.8px; }
+    #msgText { font-size: 18px; font-weight: 700; color: #fff; margin-top: 2px; }
+
+    /* Góc trên phải: Lịch iCloud */
+    #calBox {
+      position: absolute; top: 16px; right: 16px; width: 270px; max-width: 44vw; display: none;
+    }
+    #calHeader { font-size: calc(11px * var(--scale)); color: #67e8f9; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+    .cal-item { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; }
+    .cal-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .cal-title { font-size: calc(13px * var(--scale)); color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+    .cal-meta { font-size: calc(11px * var(--scale)); color: #94a3b8; }
+
+    /* Góc dưới trái: Đồng hồ + Âm lịch + Thời tiết */
+    #clockBox { position: absolute; bottom: 16px; left: 16px; }
+    .time-row { display: flex; align-items: baseline; gap: 14px; }
+    #timeTxt { font-size: calc(44px * var(--scale)); font-weight: 700; line-height: 1; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+    .theme-cinema #timeTxt { font-size: calc(56px * var(--scale)); font-weight: 300; }
+    #weatherTemp { font-size: calc(20px * var(--scale)); color: #67e8f9; font-weight: 700; }
+    #solarRow { font-size: calc(14px * var(--scale)); color: #e2e8f0; margin-top: 4px; }
+    #lunarRow { font-size: calc(13px * var(--scale)); color: #fde68a; margin-top: 2px; }
+    #weatherRow { font-size: calc(12px * var(--scale)); color: #94a3b8; margin-top: 2px; }
+
+    /* Góc dưới phải: Quote */
+    #quoteBox {
+      position: absolute; bottom: 16px; right: 16px; max-width: 38vw;
+    }
+    #quoteTxt { font-size: calc(14px * var(--scale)); font-style: italic; color: #f1f5f9; transition: opacity 0.4s; }
+
+    /* Thanh điều khiển & Ghép đôi */
+    #topLeftTouch { position: fixed; top: 0; left: 0; width: 120px; height: 90px; z-index: 20; }
+    #ctrlBar {
+      position: fixed; top: 14px; left: 14px; z-index: 30; display: flex; gap: 6px;
+      background: rgba(15,23,42,0.88); border: 1px solid rgba(34,211,238,0.4);
+      padding: 6px 8px; border-radius: 12px; align-items: center;
+    }
+    #ctrlBar button {
+      background: rgba(255,255,255,0.12); color: #fff; border: none; padding: 7px 11px;
+      border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+    #ctrlBar .primary { background: #0891b2; font-weight: 600; }
+    #setupModal {
+      position: fixed; inset: 0; z-index: 40; background: rgba(5,8,17,0.92);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-card {
+      width: 100%; max-width: 420px; background: #0f172a; border: 1px solid rgba(34,211,238,0.4);
+      border-radius: 18px; padding: 20px;
+    }
+    .modal-card h2 { font-size: 18px; color: #67e8f9; margin-bottom: 6px; }
+    .modal-card p { font-size: 13px; color: #94a3b8; margin-bottom: 14px; line-height: 1.5; }
+    .modal-card label { display: block; font-size: 12px; color: #cbd5e1; margin: 8px 0 4px; }
+    .modal-card input {
+      width: 100%; background: #020617; color: #fff; border: 1px solid #334155;
+      border-radius: 10px; padding: 10px 12px; font-size: 14px;
+    }
+    .modal-card button {
+      width: 100%; margin-top: 14px; padding: 11px; border-radius: 11px; border: none;
+      background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    #nightMask {
+      position: fixed; inset: 0; z-index: 50; background: #000; display: none;
+      align-items: center; justify-content: center; font-size: 56px; color: rgba(255,255,255,0.16);
+    }
+  </style>
+</head>
+<body>
+<div id="stage">
+  <div id="blurBg"></div>
+  <div id="collage"></div>
+</div>
+
+<div id="hud">
+  <div id="msgBox">
+    <div id="msgSender">📡 LỜI NHẮN TỪ XA</div>
+    <div id="msgText"></div>
+  </div>
+  <div id="calBox" class="hud-box">
+    <div id="calHeader">📅 LỊCH SẮP TỚI</div>
+    <div id="calList"></div>
+  </div>
+  <div id="clockBox" class="hud-box">
+    <div class="time-row">
+      <div id="timeTxt">22:00</div>
+      <div id="weatherTemp">🌤 24°C</div>
+    </div>
+    <div id="solarRow">Chủ Nhật, 20/12/2026</div>
+    <div id="lunarRow">🌙 Âm lịch: 12/11</div>
+    <div id="weatherRow">Hà Nội · Trời quang</div>
+  </div>
+  <div id="quoteBox" class="hud-box">
+    <div id="quoteTxt">“Mỗi ngày là một khởi đầu mới.”</div>
+  </div>
+</div>
+
+<div id="topLeftTouch"></div>
+<div id="ctrlBar">
+  <button class="primary" id="btnPlayPause">⏸ Dừng</button>
+  <button id="btnPrev">⏮</button>
+  <button id="btnNext">⏭</button>
+  <button id="btnPair">⚙ Kết nối 4G</button>
+</div>
+
+<div id="setupModal" style="display:none;">
+  <div class="modal-card">
+    <h2>FrameNeo — iPhone / Web PWA</h2>
+    <p>Nhập Mã khung ảnh &amp; PIN để đồng bộ ảnh, Lịch iCloud, Quote và điều khiển từ xa qua 4G tại <b>frameneo.cuongthethoi.com/remote</b>.<br/>Mẹo iPhone 8 Plus: vào <i>Cài đặt → Màn hình &amp; Độ sáng → Tự động khóa → Không</i>.</p>
+    <label>Mã khung ảnh (tự tạo hoặc nhập mã giống Remote)</label>
+    <input id="mCode" type="text" placeholder="FN-8K2P" />
+    <label>Mã PIN bảo mật</label>
+    <input id="mPin" type="text" value="1234" />
+    <label>Link Album chia sẻ Google Photos (tùy chọn, có thể dán sau từ Remote 4G)</label>
+    <input id="mAlbum" type="text" placeholder="https://photos.app.goo.gl/..." />
+    <button id="btnStartFrame">▶ Lưu &amp; Bắt đầu trình chiếu</button>
+  </div>
+</div>
+
+<div id="nightMask">00:00</div>
+
+<script>
+const WORKER = "https://frameneo-remote.neocnt.workers.dev";
+const DOT_COLORS = ["#22d3ee","#f59e0b","#a855f7","#34d399","#f43f5e","#60a5fa"];
+
+let frameCode = localStorage.getItem("fn_pwa_code") || ("FN-" + Math.random().toString(36).substring(2, 6).toUpperCase());
+let framePin = localStorage.getItem("fn_pwa_pin") || "1234";
+let cfg = {
+  language: "vi", sharedUrl: "", intervalSec: 12, quoteIntervalSec: 20,
+  shuffle: false, fitMode: "smart_fill", portraitCollage: 2, theme: "cyber_hud",
+  showClock: true, showCalendar: true, showQuotes: true, antiBurnIn: true,
+  weatherCity: "Hanoi", overlayScale: 100, glassOpacity: 45,
+  calendarUrls: [], quotes: ["Mỗi ngày là một khởi đầu mới để sống trọn vẹn hơn."],
+  nightEnabled: false, nightStartHour: 23, nightEndHour: 6, updatedAt: 0
+};
+let photos = [], idx = 0, running = true, quoteIdx = 0, lastCmdId = 0, nightWake = false;
+let slideTimer = null, quoteTimer = null, ctrlHideTimer = null;
+
+function openSetup() {
+  document.getElementById("mCode").value = frameCode;
+  document.getElementById("mPin").value = framePin;
+  document.getElementById("mAlbum").value = cfg.sharedUrl || "";
+  document.getElementById("setupModal").style.display = "flex";
+}
+
+document.getElementById("btnPair").onclick = openSetup;
+document.getElementById("topLeftTouch").onclick = () => showCtrl(true);
+document.getElementById("btnPrev").onclick = () => showSlide(false);
+document.getElementById("btnNext").onclick = () => showSlide(true);
+document.getElementById("btnPlayPause").onclick = () => {
+  running = !running;
+  document.getElementById("btnPlayPause").textContent = running ? (cfg.language === "en" ? "⏸ Pause" : "⏸ Dừng") : (cfg.language === "en" ? "▶ Play" : "▶ Chiếu");
+  if (running) restartSlideTimer(); else clearInterval(slideTimer);
+};
+document.getElementById("nightMask").onclick = () => {
+  nightWake = true; updateClock();
+  setTimeout(() => { nightWake = false; updateClock(); }, 5 * 60 * 1000);
+};
+
+document.getElementById("btnStartFrame").onclick = async () => {
+  frameCode = document.getElementById("mCode").value.trim().toUpperCase() || frameCode;
+  framePin = document.getElementById("mPin").value.trim() || "1234";
+  const album = document.getElementById("mAlbum").value.trim();
+  localStorage.setItem("fn_pwa_code", frameCode);
+  localStorage.setItem("fn_pwa_pin", framePin);
+  document.getElementById("setupModal").style.display = "none";
+  if (album) {
+    cfg.sharedUrl = album;
+    await fetch(`${WORKER}/api/config`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: frameCode, pin: framePin, config: { sharedUrl: album, sourceMode: 2 } })
+    }).catch(() => {});
+  }
+  await pollCloud(true);
+  if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+};
+
+function showCtrl(autoHide) {
+  const b = document.getElementById("ctrlBar");
+  b.style.display = "flex";
+  clearTimeout(ctrlHideTimer);
+  if (autoHide) ctrlHideTimer = setTimeout(() => { if (running) b.style.display = "none"; }, 5000);
+}
+
+function applyThemeAndPrefs() {
+  document.body.className = `theme-${cfg.theme || "cyber_hud"} ${cfg.fitMode === "contain_blur" ? "contain-mode" : ""}`;
+  const hud = document.getElementById("hud");
+  hud.style.setProperty("--scale", (cfg.overlayScale || 100) / 100);
+  hud.style.setProperty("--glass-alpha", (cfg.glassOpacity || 45) / 100);
+  document.getElementById("clockBox").style.display = cfg.showClock !== false ? "block" : "none";
+  document.getElementById("quoteBox").style.display = (cfg.showQuotes !== false && cfg.theme !== "zen") ? "block" : "none";
+  document.getElementById("calHeader").textContent = cfg.language === "en" ? "📅 UPCOMING SCHEDULE" : "📅 LỊCH SẮP TỚI";
+  updateClock();
+}
+
+function updateClock() {
+  const now = new Date();
+  const en = cfg.language === "en";
+  const t = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false });
+  document.getElementById("timeTxt").textContent = t;
+  document.getElementById("nightMask").textContent = t;
+  document.getElementById("solarRow").textContent = now.toLocaleDateString(en ? "en-US" : "vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+  if (window.FrameNeoLunar) {
+    document.getElementById("lunarRow").textContent = window.FrameNeoLunar.format(now, en);
+  }
+  const h = now.getHours(), s = cfg.nightStartHour ?? 23, e = cfg.nightEndHour ?? 6;
+  const sleeping = cfg.nightEnabled && !nightWake && (s !== e) && (s < e ? (h >= s && h < e) : (h >= s || h < e));
+  document.getElementById("nightMask").style.display = sleeping ? "flex" : "none";
+}
+
+async function loadAlbum() {
+  if (!cfg.sharedUrl) return;
+  try {
+    const r = await fetch(`${WORKER}/api/album?url=${encodeURIComponent(cfg.sharedUrl)}&w=1600&h=1080`);
+    const d = await r.json();
+    if (d.ok && d.photos && d.photos.length) {
+      photos = d.photos;
+      if (cfg.shuffle) photos.sort(() => Math.random() - 0.5);
+      idx = 0;
+      showSlide(true);
+      restartSlideTimer();
+    }
+  } catch (_) {}
+}
+
+function showSlide(forward) {
+  if (!photos.length) return;
+  idx = forward ? (idx + 1) % photos.length : (idx - 1 + photos.length) % photos.length;
+  const first = photos[idx];
+  const isLand = window.innerWidth > window.innerHeight;
+  const want = (isLand && first.portrait) ? (cfg.portraitCollage || 2) : 1;
+  const batch = [first];
+  for (let k = 1; k < want && photos.length > 1; k++) {
+    const ni = (idx + k) % photos.length;
+    if (photos[ni].portrait) { batch.push(photos[ni]); idx = ni; } else break;
+  }
+  document.getElementById("blurBg").style.backgroundImage = `url("${batch[0].url}")`;
+  const col = document.getElementById("collage");
+  col.innerHTML = batch.map(p => `<div class="slot"><img src="${p.url}" alt="Photo" /></div>`).join("");
+}
+
+function restartSlideTimer() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => { if (running) showSlide(true); }, (cfg.intervalSec || 12) * 1000);
+}
+
+function restartQuoteTimer() {
+  clearInterval(quoteTimer);
+  const rotate = () => {
+    const list = (cfg.quotes && cfg.quotes.length) ? cfg.quotes : ["FrameNeo · NeoC Digital Frame"];
+    quoteIdx = (quoteIdx + 1) % list.length;
+    const qEl = document.getElementById("quoteTxt");
+    qEl.style.opacity = 0;
+    setTimeout(() => { qEl.textContent = `“${list[quoteIdx]}”`; qEl.style.opacity = 1; }, 350);
+  };
+  rotate();
+  quoteTimer = setInterval(rotate, (cfg.quoteIntervalSec || 20) * 1000);
+}
+
+async function refreshCalendar() {
+  const box = document.getElementById("calBox");
+  if (!cfg.showCalendar || !cfg.calendarUrls || !cfg.calendarUrls.length || cfg.theme === "zen") {
+    box.style.display = "none"; return;
+  }
+  try {
+    const r = await fetch(`${WORKER}/api/calendar`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ urls: cfg.calendarUrls })
+    });
+    const d = await r.json();
+    box.style.display = "block";
+    const list = document.getElementById("calList");
+    if (!d.events || !d.events.length) {
+      list.innerHTML = `<div class="cal-meta">${cfg.language === "en" ? "No upcoming events" : "Không có sự kiện sắp tới"}</div>`;
+      return;
+    }
+    list.innerHTML = d.events.slice(0, 6).map(e => `
+      <div class="cal-item">
+        <span class="cal-dot" style="background:${DOT_COLORS[e.colorIndex % DOT_COLORS.length]}"></span>
+        <div>
+          <div class="cal-title">${e.title}</div>
+          <div class="cal-meta">${e.day} · ${e.time}</div>
+        </div>
+      </div>`).join("");
+  } catch (_) {}
+}
+
+async function refreshWeather() {
+  try {
+    const city = cfg.weatherCity || "Hanoi";
+    let lat = 21.0285, lon = 105.8542, name = city;
+    const g = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&format=json`).then(r => r.json());
+    if (g.results && g.results[0]) { lat = g.results[0].latitude; lon = g.results[0].longitude; name = g.results[0].name; }
+    const w = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`).then(r => r.json());
+    const temp = Math.round(w.current.temperature_2m);
+    const code = w.current.weather_code;
+    const icon = code === 0 ? "☀️" : code <= 3 ? "🌤" : code <= 48 ? "🌫" : code <= 67 ? "🌧" : "🌦";
+    const mm = w.daily ? ` · ${Math.round(w.daily.temperature_2m_min[0])}°–${Math.round(w.daily.temperature_2m_max[0])}°` : "";
+    document.getElementById("weatherTemp").textContent = `${icon} ${temp}°C`;
+    document.getElementById("weatherRow").textContent = `${name}${mm}`;
+  } catch (_) {}
+}
+
+async function pollCloud(forceAll) {
+  try {
+    const r = await fetch(`${WORKER}/api/config?code=${encodeURIComponent(frameCode)}&pin=${encodeURIComponent(framePin)}`);
+    const d = await r.json();
+    if (!d.ok) return;
+    const c = d.config;
+    if (c && (forceAll || c.updatedAt > (cfg.updatedAt || 0))) {
+      const albumChanged = forceAll || c.sharedUrl !== cfg.sharedUrl;
+      cfg = { ...cfg, ...c };
+      applyThemeAndPrefs();
+      restartQuoteTimer();
+      refreshCalendar();
+      refreshWeather();
+      if (albumChanged) loadAlbum(); else restartSlideTimer();
+    }
+    const mb = document.getElementById("msgBox");
+    if (d.message && d.message.text) {
+      document.getElementById("msgSender").textContent = "📡 " + (d.message.sender || "REMOTE").toUpperCase();
+      document.getElementById("msgText").textContent = d.message.text;
+      mb.style.display = "block";
+    } else {
+      mb.style.display = "none";
+    }
+    if (d.command && d.command.id > lastCmdId) {
+      lastCmdId = d.command.id;
+      const a = d.command.action;
+      if (a === "next") showSlide(true);
+      else if (a === "prev") showSlide(false);
+      else if (a === "pause") { running = false; clearInterval(slideTimer); }
+      else if (a === "play") { running = true; restartSlideTimer(); }
+      else if (a === "reload") { loadAlbum(); refreshCalendar(); refreshWeather(); }
+      else if (a === "toggle_night") { nightWake = !nightWake; updateClock(); }
+    }
+  } catch (_) {}
+}
+
+// Khởi chạy
+if (!localStorage.getItem("fn_pwa_code")) openSetup();
+else pollCloud(true);
+setInterval(updateClock, 15000);
+setInterval(() => pollCloud(false), 8000);
+setInterval(() => { refreshCalendar(); refreshWeather(); }, 15 * 60 * 1000);
+setInterval(() => {
+  if (cfg.antiBurnIn) {
+    const dx = Math.floor(Math.random() * 14 - 7), dy = Math.floor(Math.random() * 14 - 7);
+    document.getElementById("hud").style.transform = `translate(${dx}px,${dy}px)`;
+  }
+}, 15 * 60 * 1000);
+showCtrl(true);
+</script>
+</body>
+</html>
