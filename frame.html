@@ -208,8 +208,14 @@ function openSetup() {
   document.getElementById("setupModal").style.display = "flex";
 }
 
+function toggleCtrl() {
+  const b = document.getElementById("ctrlBar");
+  if (b.style.display === "none") showCtrl(true);
+  else { clearTimeout(ctrlHideTimer); b.style.display = "none"; }
+}
 document.getElementById("btnPair").onclick = openSetup;
-document.getElementById("topLeftTouch").onclick = () => showCtrl(true);
+document.getElementById("topLeftTouch").onclick = toggleCtrl;
+document.getElementById("stage").onclick = toggleCtrl;
 document.getElementById("btnPrev").onclick = () => showSlide(false);
 document.getElementById("btnNext").onclick = () => showSlide(true);
 document.getElementById("btnPlayPause").onclick = () => {
