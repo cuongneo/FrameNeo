@@ -184,6 +184,11 @@
         <input id="cfgSharedUrl" type="text" placeholder="https://photos.app.goo.gl/..." />
       </div>
 
+      <div style="margin-top:10px;">
+        <label data-i18n="lblKeyword">Lọc chiếu theo Từ khóa / Người / Địa điểm trên Google Photos (Android)</label>
+        <input id="cfgKeyword" type="text" placeholder="VD: Đà Lạt, biển, sinh nhật... (để trống = toàn bộ ảnh)" />
+      </div>
+
       <div class="grid2" style="margin-top:10px;">
         <div>
           <label data-i18n="lblMediaFilter">Loại nội dung trình chiếu (Android)</label>
@@ -272,6 +277,9 @@
 
       <div class="checks">
         <label class="chk"><input type="checkbox" id="cfgShuffle" /> <span data-i18n="cShuffle">Trộn ngẫu nhiên (quét cả ảnh/video cũ lâu năm)</span></label>
+        <label class="chk"><input type="checkbox" id="cfgOnThisDay" /> <span data-i18n="cOnThisDay">Chế độ Ngày này năm xưa (Kỷ niệm)</span></label>
+        <label class="chk"><input type="checkbox" id="cfgSmartAudio" /> <span data-i18n="cAudio">Bật tiếng Video ban ngày (08:00–21:00)</span></label>
+        <label class="chk"><input type="checkbox" id="cfgPhotoMeta" checked /> <span data-i18n="cMeta">Hiện Ngày chụp &amp; Địa điểm ảnh</span></label>
         <label class="chk"><input type="checkbox" id="cfgClock" checked /> <span data-i18n="cClock">Hiện Đồng hồ, Âm lịch &amp; Thời tiết</span></label>
         <label class="chk"><input type="checkbox" id="cfgCal" checked /> <span data-i18n="cCal">Hiện bảng Lịch iCloud góc phải</span></label>
         <label class="chk"><input type="checkbox" id="cfgQuoteShow" checked /> <span data-i18n="cQuote">Hiện thanh câu Quote</span></label>
@@ -383,6 +391,7 @@ function fillForm(c) {
   document.getElementById("cfgSource").value = String(c.sourceMode ?? 0);
   document.getElementById("cfgTheme").value = c.theme || "frameneo";
   document.getElementById("cfgSharedUrl").value = c.sharedUrl || "";
+  document.getElementById("cfgKeyword").value = c.searchKeyword || "";
   document.getElementById("cfgCollage").value = String(c.portraitCollage || 2);
   document.getElementById("cfgFit").value = c.fitMode || "smart_fill";
   document.getElementById("cfgInterval").value = c.intervalSec || 12;
@@ -396,6 +405,9 @@ function fillForm(c) {
   document.getElementById("cfgNightStart").value = c.nightStartHour ?? 23;
   document.getElementById("cfgNightEnd").value = c.nightEndHour ?? 6;
   document.getElementById("cfgShuffle").checked = !!c.shuffle;
+  document.getElementById("cfgOnThisDay").checked = !!c.onThisDay;
+  document.getElementById("cfgSmartAudio").checked = !!c.smartVideoAudio;
+  document.getElementById("cfgPhotoMeta").checked = c.showPhotoMeta !== false;
   document.getElementById("cfgMediaFilter").value = c.mediaFilter || (c.skipVideo === false ? "both" : "photos_only");
   document.getElementById("cfgClock").checked = c.showClock !== false;
   document.getElementById("cfgCal").checked = c.showCalendar !== false;
@@ -434,6 +446,10 @@ document.getElementById("btnSaveCfg").onclick = async () => {
     sourceMode: Number(document.getElementById("cfgSource").value),
     theme: document.getElementById("cfgTheme").value,
     sharedUrl: document.getElementById("cfgSharedUrl").value.trim(),
+    searchKeyword: document.getElementById("cfgKeyword").value.trim(),
+    onThisDay: document.getElementById("cfgOnThisDay").checked,
+    smartVideoAudio: document.getElementById("cfgSmartAudio").checked,
+    showPhotoMeta: document.getElementById("cfgPhotoMeta").checked,
     portraitCollage: Number(document.getElementById("cfgCollage").value),
     fitMode: document.getElementById("cfgFit").value,
     intervalSec: Number(document.getElementById("cfgInterval").value) || 12,
