@@ -129,14 +129,49 @@
       color: #94a3b8; word-break: break-all;
     }
 
-    .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 18px; }
     .eco-card {
-      display: block; text-decoration: none; color: #fff; background: rgba(15,23,42,0.8);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 16px; transition: 0.2s;
+      background: rgba(15,23,42,0.75); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 18px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .eco-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .eco-card b { color: var(--gold); font-size: 15px; display: block; margin-bottom: 4px; }
-    .eco-card span { font-size: 13px; color: var(--muted); }
+    .eco-card:hover { border-color: rgba(245,201,107,0.45); transform: translateY(-2px); }
+    .eco-card.active { border-color: rgba(34,211,238,0.5); background: rgba(6,182,212,0.08); }
+    .eco-tag { font-size: 11px; font-weight: 700; color: #f5c96b; text-transform: uppercase; letter-spacing: 0.4px; }
+    .eco-card h3 { font-size: 18px; font-weight: 800; margin: 6px 0; color: #fff; }
+    .eco-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .btn-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 99px; padding: 12px 24px; font-size: 14.5px; font-weight: 700;
+      text-decoration: none; transition: 0.2s ease;
+    }
+    .btn-pill-cyan {
+      background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border: none;
+      box-shadow: 0 8px 24px rgba(6,182,212,0.3);
+    }
+    .btn-pill-cyan:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-pill-gold {
+      background: linear-gradient(135deg, #f5c96b, #eab308); color: #1a1205; border: none;
+      box-shadow: 0 8px 26px rgba(245,201,107,0.35);
+    }
+    .btn-pill-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-pill-glass {
+      background: rgba(15,23,42,0.68); border: 1px solid rgba(148,163,184,0.22); color: #f1f5f9;
+    }
+    .btn-pill-glass:hover { border-color: rgba(245,201,107,0.5); background: rgba(30,41,59,0.88); color: #fff; }
+
+    .support-box {
+      margin-top: 26px; padding: 26px 30px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(245,201,107,0.10), rgba(16,185,129,0.08));
+      border: 1px solid rgba(245,201,107,0.32);
+      display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.38);
+    }
+    .support-box h3 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .support-box p { font-size: 14px; color: var(--muted); max-width: 620px; }
+    .support-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
     #backTop {
       position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 50%;
@@ -144,9 +179,12 @@
       font-size: 18px; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 40;
     }
     footer {
-      text-align: center; padding: 28px 18px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 13px; margin-top: 30px;
+      text-align: center; padding: 36px 18px 48px; border-top: 1px solid var(--border);
+      background: rgba(3,5,12,0.88); color: var(--muted); font-size: 13.5px; margin-top: 40px;
     }
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links a { color: var(--cyan); font-weight: 600; text-decoration: none; }
+    .footer-links a:hover { color: #f5c96b; }
     footer a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
@@ -229,7 +267,7 @@
 
   <section id="download" style="margin-top:46px;">
     <h2 class="sec-title" data-vi="Cài đặt cho Android cũ &amp; iPhone / iPad" data-en="Install on Old Android &amp; iPhone / iPad">Cài đặt cho Android cũ &amp; iPhone / iPad</h2>
-    <div class="grid3">
+    <div class="grid2">
       <div class="card">
         <h3 data-vi="🤖 Máy Android cũ (Android 5.0+)" data-en="🤖 Old Android Devices (5.0+)">🤖 Máy Android cũ (Android 5.0+)</h3>
         <p data-vi="1. Tải file FrameNeo_v2.0.0.apk (~2.5 MB) rồi bấm cài đặt. 2. Mở app, đăng nhập Google Photos 1 lần. 3. Xem Mã khung ảnh trong ⚙ Cài đặt để điều khiển qua 4G." data-en="1. Download FrameNeo_v2.0.0.apk (~2.5 MB) and install. 2. Sign in to Google Photos once. 3. Pair Frame Code in ⚙ Settings for 4G Remote.">1. Tải file FrameNeo_v2.0.0.apk (~2.5 MB) rồi bấm cài đặt. 2. Mở app, đăng nhập Google Photos 1 lần. 3. Xem Mã khung ảnh trong ⚙ Cài đặt để điều khiển qua 4G.</p>
@@ -241,21 +279,61 @@
         <p data-vi="1. Mở frameneo.cuongthethoi.com/frame.html bằng Safari. 2. Bấm Chia sẻ → Thêm vào MH chính. 3. Vào Cài đặt → Màn hình → Tự động khóa → Không." data-en="1. Open frameneo.cuongthethoi.com/frame.html in Safari. 2. Tap Share → Add to Home Screen. 3. Set Auto-Lock to Never in iOS Display settings.">1. Mở frameneo.cuongthethoi.com/frame.html bằng Safari. 2. Bấm Chia sẻ → Thêm vào MH chính. 3. Vào Cài đặt → Màn hình → Tự động khóa → Không.</p>
         <div style="margin-top:12px;"><a class="pill" href="/frame.html" data-vi="📱 Mở FrameNeo PWA ngay →" data-en="📱 Launch FrameNeo PWA →">📱 Mở FrameNeo PWA ngay →</a></div>
       </div>
-      <div class="card">
-        <h3 data-vi="☕ Ủng hộ tác giả NeoC" data-en="☕ Support Creator NeoC">☕ Ủng hộ tác giả NeoC</h3>
-        <p data-vi="FrameNeo miễn phí 100%, không quảng cáo, không thu thập dữ liệu. Nếu hữu ích, bạn có thể mời NeoC một ly cà phê tại bio.cuongthethoi.com." data-en="FrameNeo is 100% free and ad-free. If it brings your old phone back to life, consider buying NeoC a coffee at bio.cuongthethoi.com.">FrameNeo miễn phí 100%, không quảng cáo, không thu thập dữ liệu. Nếu hữu ích, bạn có thể mời NeoC một ly cà phê tại bio.cuongthethoi.com.</p>
-        <div style="margin-top:12px;"><a class="pill" href="https://bio.cuongthethoi.com/#sec-contact" target="_blank" rel="noopener" style="border-color:var(--gold);color:var(--gold);" data-vi="☕ QR Ủng hộ (Bio NeoC)" data-en="☕ Donate QR (Bio NeoC)">☕ QR Ủng hộ (Bio NeoC)</a></div>
-      </div>
     </div>
   </section>
 
-  <section style="margin-top:46px;">
-    <h2 class="sec-title" data-vi="Hệ sinh thái 4 phần mềm NeoC" data-en="NeoC 4-App Free Ecosystem">Hệ sinh thái 4 phần mềm NeoC</h2>
+  <section id="support" style="margin-top:54px;">
+    <h2 class="sec-title" data-vi="Hệ sinh thái phần mềm NeoC" data-en="NeoC Software Ecosystem">Hệ sinh thái phần mềm NeoC</h2>
+    <p style="text-align:center;color:var(--muted);font-size:14.5px;margin-top:-10px;margin-bottom:22px;" data-vi="Các công cụ thực chiến, gọn nhẹ, miễn phí &amp; 0 quảng cáo phục vụ công việc hằng ngày." data-en="Lightweight, practical, ad-free tools built for daily productivity.">Các công cụ thực chiến, gọn nhẹ, miễn phí &amp; 0 quảng cáo phục vụ công việc hằng ngày.</p>
+
     <div class="eco-grid">
-      <a class="eco-card" href="https://frameneo.cuongthethoi.com"><b>🖼️ FrameNeo</b><span data-vi="Khung ảnh số Google Photos Sci-Fi cho Android cũ &amp; iPhone / iPad" data-en="Futuristic Google Photos smart frame for old Android &amp; iPhone / iPad">Khung ảnh số Google Photos Sci-Fi cho Android cũ &amp; iPhone / iPad</span></a>
-      <a class="eco-card" href="https://tickneo.cuongthethoi.com" target="_blank"><b>✅ TickNeo</b><span data-vi="Nhắc việc AI &amp; quản lý công việc hằng ngày (Win/Mac/iPhone)" data-en="AI task bridge &amp; daily task manager (Win/Mac/iPhone)">Nhắc việc AI &amp; quản lý công việc hằng ngày (Win/Mac/iPhone)</span></a>
-      <a class="eco-card" href="https://sweepneo.cuongthethoi.com" target="_blank"><b>🧹 SweepNeo</b><span data-vi="Dọn rác hệ thống &amp; bộ nhớ đệm AI an toàn (Win/Mac)" data-en="Safe disk &amp; AI cache cleaner (Win/Mac)">Dọn rác hệ thống &amp; bộ nhớ đệm AI an toàn (Win/Mac)</span></a>
-      <a class="eco-card" href="https://keepdriveneo.cuongthethoi.com" target="_blank"><b>☁️ KeepDriveNeo</b><span data-vi="Quản lý Google Drive &amp; Đa Cloud cục bộ (Win/Mac)" data-en="Crash-safe Google Drive &amp; Multi-Cloud manager (Win/Mac)">Quản lý Google Drive &amp; Đa Cloud cục bộ (Win/Mac)</span></a>
+      <div class="eco-card active">
+        <div>
+          <div class="eco-tag" style="color:var(--cyan);">Android 5.0+ · iPhone / iPad PWA · v2.0</div>
+          <h3>🖼️ FrameNeo</h3>
+          <p data-vi="Biến điện thoại cũ thành Khung ảnh số Google Photos tương lai, ghép 2–3 ảnh dọc, Lịch iCloud, Âm lịch &amp; Remote 4G." data-en="Turn old phones into a futuristic Google Photos smart frame with iCloud Calendar, Lunar Calendar &amp; 4G Remote.">Biến điện thoại cũ thành Khung ảnh số Google Photos tương lai, ghép 2–3 ảnh dọc, Lịch iCloud, Âm lịch &amp; Remote 4G.</p>
+        </div>
+        <a href="#download" class="btn-pill btn-pill-cyan" style="width:100%;" data-vi="⬇️ Tải FrameNeo ngay" data-en="⬇️ Download FrameNeo">⬇️ Tải FrameNeo ngay</a>
+      </div>
+
+      <div class="eco-card">
+        <div>
+          <div class="eco-tag">Windows · macOS · iPhone · v2.1.0</div>
+          <h3>✅ TickNeo</h3>
+          <p data-vi="Nhắc việc cho trợ lý AI (TickAI) &amp; Quản lý việc hằng ngày (TickDaily) đồng bộ 2 chiều Windows / macOS / iPhone." data-en="AI task bridge (TickAI) &amp; daily task manager synced across Windows, macOS &amp; iPhone.">Nhắc việc cho trợ lý AI (TickAI) &amp; Quản lý việc hằng ngày (TickDaily) đồng bộ 2 chiều Windows / macOS / iPhone.</p>
+        </div>
+        <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn-pill btn-pill-glass" style="width:100%;" data-vi="Khám phá TickNeo →" data-en="Explore TickNeo →">Khám phá TickNeo →</a>
+      </div>
+
+      <div class="eco-card">
+        <div>
+          <div class="eco-tag">Windows &amp; macOS · v1.1.0</div>
+          <h3>🧹 SweepNeo</h3>
+          <p data-vi="Dọn rác máy tính an toàn tuyệt đối, mặc định đẩy vào Thùng rác, kèm Chổi Nổi trong suốt 100%." data-en="Safe, ad-free disk cleaner that moves junk to Trash by default, with a transparent Floating Broom widget.">Dọn rác máy tính an toàn tuyệt đối, mặc định đẩy vào Thùng rác, kèm Chổi Nổi trong suốt 100%.</p>
+        </div>
+        <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn-pill btn-pill-glass" style="width:100%;" data-vi="Khám phá SweepNeo →" data-en="Explore SweepNeo →">Khám phá SweepNeo →</a>
+      </div>
+
+      <div class="eco-card">
+        <div>
+          <div class="eco-tag">Windows &amp; macOS</div>
+          <h3>☁️ KeepDriveNeo</h3>
+          <p data-vi="Quản lý &amp; chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng." data-en="Crash-safe Google Drive &amp; Multi-Cloud desktop manager built on rclone with zero-bandwidth Server-Side Copy.">Quản lý &amp; chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng.</p>
+        </div>
+        <a href="https://keepdriveneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn-pill btn-pill-glass" style="width:100%;" data-vi="Khám phá KeepDriveNeo →" data-en="Explore KeepDriveNeo →">Khám phá KeepDriveNeo →</a>
+      </div>
+    </div>
+
+    <div class="support-box">
+      <div>
+        <h3 data-vi="☕ Ủng hộ tác giả (NeoC)" data-en="☕ Support the Creator (NeoC)">☕ Ủng hộ tác giả (NeoC)</h3>
+        <p data-vi="Mọi phần mềm trong hệ sinh thái đều miễn phí &amp; 0 quảng cáo. Nếu thấy hữu ích, bạn có thể mời NeoC một ly cà phê nhé!" data-en="Every tool in the NeoC ecosystem is free and ad-free. If FrameNeo brings your old phone back to life, consider buying NeoC a coffee!">Mọi phần mềm trong hệ sinh thái đều miễn phí &amp; 0 quảng cáo. Nếu thấy hữu ích, bạn có thể mời NeoC một ly cà phê nhé!</p>
+      </div>
+      <div class="support-actions">
+        <a href="https://bio.cuongthethoi.com/#sec-contact" target="_blank" rel="noopener" class="btn-pill btn-pill-gold" data-vi="☕ QR Ủng hộ (Bio NeoC)" data-en="☕ Donate QR (Bio NeoC)">☕ QR Ủng hộ (Bio NeoC)</a>
+        <a href="https://buymeacoffee.com/cuongthethoi" target="_blank" rel="noopener" class="btn-pill btn-pill-glass">Buy Me a Coffee</a>
+        <a href="https://paypal.me/cuongneo" target="_blank" rel="noopener" class="btn-pill btn-pill-glass">PayPal</a>
+      </div>
     </div>
   </section>
 </main>
@@ -263,11 +341,16 @@
 <button id="backTop" title="Lên đầu trang" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <footer>
-  © 2026 <b>FrameNeo</b> by <a href="https://cuongthethoi.com" target="_blank">NeoC (cuongthethoi.com)</a> ·
-  <a href="https://github.com/cuongneo/FrameNeo" target="_blank">GitHub</a> ·
-  <a href="https://github.com/cuongneo/FrameNeo/releases" target="_blank">Releases</a> ·
-  <a href="/remote.html">Remote 4G</a> ·
-  <a href="https://bio.cuongthethoi.com" target="_blank">Bio &amp; Donate</a>
+  <div class="footer-links">
+    <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">🌐 cuongthethoi.com</a>
+    <a href="https://bio.cuongthethoi.com" target="_blank" rel="noopener">🔗 Bio NeoC</a>
+    <a href="https://www.cuongthethoi.com/2026/12/frameneo-khung-anh-google-photos-cho-android-cu-va-iphone.html" target="_blank" rel="noopener" data-vi="📰 Bài viết giới thiệu" data-en="📰 Blog Post">📰 Bài viết giới thiệu</a>
+    <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener">✅ TickNeo</a>
+    <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener">🧹 SweepNeo</a>
+    <a href="https://keepdriveneo.cuongthethoi.com" target="_blank" rel="noopener">☁️ KeepDriveNeo</a>
+    <a href="https://github.com/cuongneo/FrameNeo" target="_blank" rel="noopener">⬇️ GitHub</a>
+  </div>
+  <div>© 2026 <b>FrameNeo</b> by <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">NeoC (cuongthethoi.com)</a> · <a href="/remote.html">Remote 4G</a> · <a href="https://github.com/cuongneo/FrameNeo/releases" target="_blank" rel="noopener">Releases</a></div>
 </footer>
 
 <script>
