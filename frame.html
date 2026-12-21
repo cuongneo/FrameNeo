@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FrameNeo" />
@@ -204,10 +205,10 @@
   <div class="modal-card">
     <h2>FrameNeo — iPhone / Web PWA</h2>
     <p>Nhập Mã khung ảnh &amp; PIN để đồng bộ ảnh, Lịch iCloud, Quote và điều khiển từ xa qua 4G tại <b>frameneo.cuongthethoi.com/remote</b>.<br/>Mẹo iPhone / iPad: vào <i>Cài đặt → Màn hình &amp; Độ sáng → Tự động khóa → Không</i>.</p>
-    <label>Mã khung ảnh (tự tạo hoặc nhập mã giống Remote)</label>
-    <input id="mCode" type="text" placeholder="FN-8K2P" />
-    <label>Mã PIN bảo mật</label>
-    <input id="mPin" type="text" value="1234" />
+    <label>Mã khung ảnh (tự sinh 8 ký tự hoặc nhập mã giống Remote)</label>
+    <input id="mCode" type="text" placeholder="FN-8K2P-4M9X" />
+    <label>Mã PIN bảo mật (tự sinh 6 số ngẫu nhiên)</label>
+    <input id="mPin" type="text" placeholder="Mã PIN 6 số" />
     <label>Link Album chia sẻ Google Photos (tùy chọn, có thể dán sau từ Remote 4G)</label>
     <input id="mAlbum" type="text" placeholder="https://photos.app.goo.gl/..." />
     <button id="btnStartFrame">▶ Lưu &amp; Bắt đầu trình chiếu</button>
@@ -217,11 +218,33 @@
 <div id="nightMask">00:00</div>
 
 <script>
-const WORKER = "https://frameneo-remote.neocnt.workers.dev";
+const WORKER = "https://frameneo-api.cuongthethoi.com";
 const DOT_COLORS = ["#22d3ee","#f59e0b","#a855f7","#34d399","#f43f5e","#60a5fa"];
 
-let frameCode = localStorage.getItem("fn_pwa_code") || ("FN-" + Math.random().toString(36).substring(2, 6).toUpperCase());
-let framePin = localStorage.getItem("fn_pwa_pin") || "1234";
+function secureRandomCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const arr = new Uint8Array(8);
+  crypto.getRandomValues(arr);
+  let out = "FN-";
+  for (let i = 0; i < 8; i++) {
+    if (i === 4) out += "-";
+    out += chars[arr[i] % chars.length];
+  }
+  return out;
+}
+
+function secureRandomPin() {
+  const arr = new Uint32Array(1);
+  crypto.getRandomValues(arr);
+  return String(100000 + (arr[0] % 900000));
+}
+
+function isSafePhotoUrl(u) {
+  return typeof u === "string" && u.startsWith("https://lh3.googleusercontent.com/") && !/["'<>\\\s]/.test(u);
+}
+
+let frameCode = localStorage.getItem("fn_pwa_code") || secureRandomCode();
+let framePin = localStorage.getItem("fn_pwa_pin") || secureRandomPin();
 let cfg = {
   language: "vi", sharedUrl: "", intervalSec: 12, quoteIntervalSec: 20,
   shuffle: false, fitMode: "smart_fill", portraitCollage: 2, theme: "frameneo",
@@ -270,10 +293,11 @@ document.getElementById("nightMask").onclick = () => {
 
 document.getElementById("btnStartFrame").onclick = async () => {
   frameCode = document.getElementById("mCode").value.trim().toUpperCase() || frameCode;
-  framePin = document.getElementById("mPin").value.trim() || "1234";
+  framePin = document.getElementById("mPin").value.trim() || framePin;
   const album = document.getElementById("mAlbum").value.trim();
   localStorage.setItem("fn_pwa_code", frameCode);
   localStorage.setItem("fn_pwa_pin", framePin);
+  document.getElementById("codeTag").textContent = frameCode;
   document.getElementById("setupModal").style.display = "none";
   if (album) {
     cfg.sharedUrl = album;
@@ -345,9 +369,21 @@ function showSlide(forward) {
     const ni = (idx + k) % photos.length;
     if (photos[ni].portrait) { batch.push(photos[ni]); idx = ni; } else break;
   }
-  document.getElementById("blurBg").style.backgroundImage = `url("${batch[0].url}")`;
+  const safeBatch = batch.filter(p => isSafePhotoUrl(p.url));
+  if (!safeBatch.length) return;
+  document.getElementById("blurBg").style.backgroundImage = `url("${encodeURI(safeBatch[0].url)}")`;
   const col = document.getElementById("collage");
-  col.innerHTML = batch.map(p => `<div class="slot"><img src="${p.url}" alt="Photo" /></div>`).join("");
+  col.textContent = "";
+  safeBatch.forEach(p => {
+    const slot = document.createElement("div");
+    slot.className = "slot";
+    const img = document.createElement("img");
+    img.src = p.url;
+    img.alt = "Photo";
+    img.referrerPolicy = "no-referrer";
+    slot.appendChild(img);
+    col.appendChild(slot);
+  });
 }
 
 function restartSlideTimer() {
@@ -381,18 +417,33 @@ async function refreshCalendar() {
     const d = await r.json();
     box.style.display = "block";
     const list = document.getElementById("calList");
+    list.textContent = "";
     if (!d.events || !d.events.length) {
-      list.innerHTML = `<div class="cal-meta">${cfg.language === "en" ? "No upcoming events" : "Không có sự kiện sắp tới"}</div>`;
+      const empty = document.createElement("div");
+      empty.className = "cal-meta";
+      empty.textContent = cfg.language === "en" ? "No upcoming events" : "Không có sự kiện sắp tới";
+      list.appendChild(empty);
       return;
     }
-    list.innerHTML = d.events.slice(0, 30).map(e => `
-      <div class="cal-item">
-        <span class="cal-dot" style="background:${DOT_COLORS[e.colorIndex % DOT_COLORS.length]}"></span>
-        <div>
-          <div class="cal-title">${e.title}</div>
-          <div class="cal-meta">${e.day} · ${e.time}</div>
-        </div>
-      </div>`).join("");
+    d.events.slice(0, 30).forEach(e => {
+      const item = document.createElement("div");
+      item.className = "cal-item";
+      const dot = document.createElement("span");
+      dot.className = "cal-dot";
+      dot.style.background = DOT_COLORS[Math.abs(Number(e.colorIndex) || 0) % DOT_COLORS.length];
+      const info = document.createElement("div");
+      const title = document.createElement("div");
+      title.className = "cal-title";
+      title.textContent = String(e.title || "");
+      const meta = document.createElement("div");
+      meta.className = "cal-meta";
+      meta.textContent = `${String(e.day || "")} · ${String(e.time || "")}`;
+      info.appendChild(title);
+      info.appendChild(meta);
+      item.appendChild(dot);
+      item.appendChild(info);
+      list.appendChild(item);
+    });
   } catch (_) {}
 }
 
@@ -414,7 +465,11 @@ async function refreshWeather() {
 
 async function pollCloud(forceAll) {
   try {
-    const r = await fetch(`${WORKER}/api/config?code=${encodeURIComponent(frameCode)}&pin=${encodeURIComponent(framePin)}`);
+    const r = await fetch(`${WORKER}/api/config/get`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: frameCode, pin: framePin })
+    });
     const d = await r.json();
     if (!d.ok) return;
     const c = d.config;

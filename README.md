@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://frameneo.cuongthethoi.com"><img src="https://img.shields.io/badge/Trang%20chủ-frameneo.cuongthethoi.com-d4a85f?style=for-the-badge" alt="Trang chủ FrameNeo" /></a>
-  <a href="https://github.com/cuongneo/FrameNeo/releases/latest"><img src="https://img.shields.io/badge/Phiên%20bản-v2.0.6-38bdf8?style=for-the-badge" alt="Phiên bản v2.0.6" /></a>
+  <a href="https://github.com/cuongneo/FrameNeo/releases/latest"><img src="https://img.shields.io/badge/Phiên%20bản-v2.0.7-38bdf8?style=for-the-badge" alt="Phiên bản v2.0.7" /></a>
   <a href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk"><img src="https://img.shields.io/badge/Android%205.0%2B-Tải%20APK-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Tải Android APK" /></a>
   <a href="https://frameneo.cuongthethoi.com/frame.html"><img src="https://img.shields.io/badge/iPhone%20%2F%20iPad-Web%20App%20PWA-a855f7?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone / iPad PWA" /></a>
   <a href="https://frameneo.cuongthethoi.com/remote.html"><img src="https://img.shields.io/badge/Điều%20khiển%204G-Cloud%20Remote-f59e0b?style=for-the-badge" alt="Điều khiển từ xa 4G" /></a>
@@ -16,13 +16,13 @@
 **FrameNeo** biến điện thoại, máy tính bảng **Android cũ (từ Android 5.0)** và **iPhone / iPad cũ** thành **Khung Ảnh Số Google Photos** sang trọng, miễn phí 100%, không quảng cáo, chạy bền bỉ 24/7 — phát triển bởi **NeoC** ([cuongthethoi.com](https://www.cuongthethoi.com)).
 
 - 🌐 **Trang chủ chính thức:** [https://frameneo.cuongthethoi.com](https://frameneo.cuongthethoi.com)
-- 🤖 **Tải Android APK (`v2.0.6` · 2,53 MB · Android 5.0+):** [FrameNeo_v2.0.0.apk](https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk)
+- 🤖 **Tải Android APK (`v2.0.7` · 2,53 MB · Android 5.0+):** [FrameNeo_v2.0.0.apk](https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk)
 - 📱 **Mở khung ảnh trên iPhone / iPad (Safari PWA):** [https://frameneo.cuongthethoi.com/frame.html](https://frameneo.cuongthethoi.com/frame.html)
 - 📡 **Điều khiển từ xa qua 4G / Wi-Fi:** [https://frameneo.cuongthethoi.com/remote.html](https://frameneo.cuongthethoi.com/remote.html)
 
 ---
 
-## Điểm nổi bật (`v2.0.6`)
+## Điểm nổi bật (`v2.0.7`)
 
 | Tính năng | Chi tiết |
 | :--- | :--- |
@@ -58,11 +58,19 @@
 
 ---
 
-## Mã kiểm tra SHA-256 (`v2.0.6`)
+## 🔒 Bảo mật & Quyền riêng tư
+
+- **Không thu thập tài khoản hay ảnh Google Photos:** Người dùng đăng nhập trực tiếp với Google ngay trên thiết bị của mình. FrameNeo không đọc mật khẩu, không gửi cookie Google và không tải/lưu bất kỳ ảnh nào lên máy chủ trung gian.
+- **Điều khiển từ xa 4G an toàn:** Mỗi máy tự sinh **Mã khung 8 ký tự** (`FN-XXXX-XXXX`) và **PIN ngẫu nhiên 6 số** (không dùng PIN mặc định `1234`). PIN được truyền qua `HTTPS POST` (không lộ trên URL), lưu dạng băm **SHA-256 + salt**, khóa chống dò 2 tầng (theo mã khung & theo IP tổng), và tự xóa dữ liệu cấu hình sau **90 ngày không hoạt động**.
+- **Siết chặt ứng dụng Android & PWA:** Bắt buộc `HTTPS` 100%, tắt `allowBackup` chống trích xuất cài đặt qua ADB, khóa truy cập tệp cục bộ trong WebView, chống XSS tuyệt đối trên PWA, và chỉ cho phép đồng bộ lịch `.ics` từ tên miền chính chủ (`iCloud`, `Google Calendar`, `Outlook`, `Yahoo`, `Proton`, `Zoho`, `Fastmail`).
+
+---
+
+## Mã kiểm tra SHA-256 (`v2.0.7`)
 
 | File phát hành | Nền tảng | Dung lượng | SHA-256 |
 | :--- | :--- | :---: | :--- |
-| `FrameNeo_v2.0.0.apk` | Android 5.0+ (chữ ký cố định) | `2.53 MB` | `F2473D746CF5637A5914BAD080B4E2667AADD00CBC51766ABF2E890CF358B561` |
+| `FrameNeo_v2.0.0.apk` | Android 5.0+ (chữ ký cố định) | `2.53 MB` | `B32BF34670BD489FFB2BBC56AEA45DF2495EACCEB75BA5EAEAE675556A1F5C3E` |
 
 ---
 

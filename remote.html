@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>FrameNeo Remote — Điều khiển Khung Ảnh qua 4G / Wi-Fi</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <style>
@@ -104,12 +105,12 @@
     <h2 data-i18n="connectTitle">1. Kết nối khung ảnh (Android &amp; iPhone / iPad)</h2>
     <div class="grid2">
       <div>
-        <label data-i18n="lblCode">Mã khung ảnh (xem trong app FrameNeo)</label>
-        <input id="inCode" type="text" placeholder="VD: FN-8K2P" />
+        <label data-i18n="lblCode">Mã khung ảnh (xem trong ⚙ Cài đặt của app)</label>
+        <input id="inCode" type="text" placeholder="VD: FN-8K2P-4M9X" />
       </div>
       <div>
-        <label data-i18n="lblPin">Mã PIN bảo mật (mặc định: 1234)</label>
-        <input id="inPin" type="password" value="1234" placeholder="1234" />
+        <label data-i18n="lblPin">Mã PIN bảo mật (xem trong ⚙ Cài đặt của app)</label>
+        <input id="inPin" type="password" placeholder="Nhập mã PIN 6 số" autocomplete="off" />
       </div>
     </div>
     <div style="margin-top:12px;">
@@ -315,7 +316,7 @@
 </div>
 
 <script>
-const WORKER = "https://frameneo-remote.neocnt.workers.dev";
+const WORKER = "https://frameneo-api.cuongthethoi.com";
 let lang = localStorage.getItem("fn_lang") || "vi";
 
 const I18N = {
@@ -323,8 +324,8 @@ const I18N = {
     sub: "Control your photo frame over 4G / Wi-Fi anywhere",
     home: "Home",
     connectTitle: "1. Connect Frame (Android & iPhone / iPad)",
-    lblCode: "Frame Code (shown inside FrameNeo app)",
-    lblPin: "Security PIN (default: 1234)",
+    lblCode: "Frame Code (shown in FrameNeo Settings)",
+    lblPin: "Security PIN (shown in FrameNeo Settings)",
     btnConnect: "🔌 Connect & Load Config",
     quickTitle: "2. Instant Controls",
     cmdPrev: "⏮ Previous", cmdPlay: "▶ Play", cmdPause: "⏸ Hold Photo",
@@ -374,29 +375,34 @@ function showMsg(id, text, isErr) {
   el.style.display = "block";
 }
 
-// Khôi phục mã đã lưu (ưu tiên tham số ?code= trên URL để bookmark 1 chạm)
+// Khôi phục mã đã lưu (PIN chỉ lưu tạm trong phiên tab sessionStorage, không lưu vĩnh viễn)
 const urlCode = new URLSearchParams(location.search).get("code");
 const savedCode = (urlCode || localStorage.getItem("fn_code") || "").toUpperCase();
-const savedPin = localStorage.getItem("fn_pin") || "1234";
+const savedPin = sessionStorage.getItem("fn_pin") || "";
+localStorage.removeItem("fn_pin");
 if (savedCode) document.getElementById("inCode").value = savedCode;
-document.getElementById("inPin").value = savedPin;
+if (savedPin) document.getElementById("inPin").value = savedPin;
 
 async function connectFrame() {
   const code = document.getElementById("inCode").value.trim().toUpperCase();
   const pin = document.getElementById("inPin").value.trim();
-  if (code.length < 4 || pin.length < 4) {
-    showMsg("connStatus", lang === "en" ? "Enter Frame Code and PIN (min 4 chars)." : "Nhập Mã khung ảnh và PIN (tối thiểu 4 ký tự).", true);
+  if (code.length < 6 || pin.length < 4) {
+    showMsg("connStatus", lang === "en" ? "Enter Frame Code (min 6 chars) and PIN (min 4 chars)." : "Nhập Mã khung ảnh (tối thiểu 6 ký tự) và PIN (tối thiểu 4 ký tự).", true);
     return;
   }
   try {
-    const r = await fetch(`${WORKER}/api/config?code=${encodeURIComponent(code)}&pin=${encodeURIComponent(pin)}`);
+    const r = await fetch(`${WORKER}/api/config/get`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code, pin })
+    });
     const data = await r.json();
     if (!data.ok) {
       showMsg("connStatus", data.error || "Error", true);
       return;
     }
     localStorage.setItem("fn_code", code);
-    localStorage.setItem("fn_pin", pin);
+    sessionStorage.setItem("fn_pin", pin);
     fillForm(data.config);
     document.getElementById("remoteWorkspace").classList.remove("hidden");
     showMsg("connStatus", (lang === "en" ? "Connected to frame " : "Đã kết nối khung ảnh ") + code + "!", false);
@@ -438,7 +444,7 @@ function fillForm(c) {
 }
 
 async function sendCmd(action) {
-  const code = localStorage.getItem("fn_code"), pin = localStorage.getItem("fn_pin");
+  const code = localStorage.getItem("fn_code"), pin = sessionStorage.getItem("fn_pin");
   const r = await fetch(`${WORKER}/api/command`, {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ code, pin, action })
@@ -448,7 +454,7 @@ async function sendCmd(action) {
 }
 
 document.getElementById("btnSendMsg").onclick = async () => {
-  const code = localStorage.getItem("fn_code"), pin = localStorage.getItem("fn_pin");
+  const code = localStorage.getItem("fn_code"), pin = sessionStorage.getItem("fn_pin");
   const text = document.getElementById("inMsgText").value.trim();
   const sender = document.getElementById("inMsgSender").value.trim();
   const minutes = Number(document.getElementById("inMsgMin").value) || 60;
@@ -461,7 +467,7 @@ document.getElementById("btnSendMsg").onclick = async () => {
 };
 
 document.getElementById("btnSaveCfg").onclick = async () => {
-  const code = localStorage.getItem("fn_code"), pin = localStorage.getItem("fn_pin");
+  const code = localStorage.getItem("fn_code"), pin = sessionStorage.getItem("fn_pin");
   const config = {
     language: lang,
     sourceMode: Number(document.getElementById("cfgSource").value),
