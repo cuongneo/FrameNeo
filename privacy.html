@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chính sách Quyền riêng tư &amp; Bảo mật — FrameNeo</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root { --bg:#14100d; --card:#1e1813; --border:rgba(212,168,95,0.22); --text:#f5efe6; --muted:#b8aa96; --gold:#d4a85f; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+      background:radial-gradient(circle at 15% 0%,#2a2016 0%,#14100d 55%);
+      color:var(--text); line-height:1.7; padding:32px 16px 64px;
+    }
+    .wrap { max-width:880px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:32px; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:#fff; }
+    .brand img { width:34px; height:34px; border-radius:8px; }
+    h1 { font-size:26px; margin-bottom:8px; }
+    .meta { color:var(--muted); font-size:13.5px; margin-bottom:24px; }
+    h2 { font-size:18px; margin:22px 0 8px; color:var(--gold); }
+    p, li { color:#dfd5c7; font-size:14.5px; }
+    ul { padding-left:20px; margin:8px 0 12px; }
+    li { margin-bottom:6px; }
+    code { background:rgba(12,9,7,0.75); padding:2px 6px; border-radius:5px; font-size:13px; color:#f0cd8a; }
+    hr { border:none; border-top:1px solid var(--border); margin:30px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://frameneo.cuongthethoi.com/">
+        <img src="icon-192.png" alt="FrameNeo" />
+        <span>FrameNeo</span>
+      </a>
+      <a href="https://frameneo.cuongthethoi.com/">← Về trang chủ / Back to Homepage</a>
+    </div>
+
+    <h1>Chính sách Quyền riêng tư &amp; Bảo mật / Privacy &amp; Security Policy</h1>
+    <div class="meta">Cập nhật lần cuối / Last updated: 23/12/2026 · Tác giả / Author: <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">NeoC (cuongthethoi.com)</a> · <a href="https://github.com/cuongneo/FrameNeo/blob/main/LICENSE" target="_blank" rel="noopener">Giấy phép (Freeware License)</a></div>
+
+    <h2>🇻🇳 Tiếng Việt — Cam kết Quyền riêng tư &amp; Miễn trừ</h2>
+    <ul>
+      <li><strong>Không thu thập ảnh &amp; mật khẩu Google Photos:</strong> Bạn đăng nhập Google Photos trực tiếp ngay trên thiết bị của mình. FrameNeo tuyệt đối <strong>không</strong> đọc mật khẩu, không gửi cookie đăng nhập và không lưu trữ bất kỳ bức ảnh nào lên máy chủ bên thứ ba.</li>
+      <li><strong>Đồng bộ điều khiển từ xa (Remote 4G — tùy chọn):</strong> Khi bạn bật Remote 4G, ứng dụng chỉ lưu cấu hình hiển thị (tốc độ chuyển ảnh, kiểu đồng hồ, lịch âm, liên kết album/lịch công khai do chính bạn nhập) tại <code>frameneo-api.cuongthethoi.com</code> (Cloudflare Workers KV) gắn với mã khung 8 ký tự ngẫu nhiên (<code>FN-XXXX-XXXX</code>) và mã PIN 6 số.</li>
+      <li><strong>Bảo mật kỹ thuật:</strong> Mã PIN được băm bằng <code>SHA-256 + salt</code>, truyền qua <code>HTTPS POST</code>, có cơ chế khóa chống dò mật khẩu (rate-limit), chặn SSRF trên liên kết lịch/album và <strong>tự động xóa sạch cấu hình sau 90 ngày không hoạt động</strong>.</li>
+      <li><strong>Không quảng cáo, không theo dõi:</strong> FrameNeo hoàn toàn miễn phí, không gắn mã quảng cáo, không bán hoặc chia sẻ dữ liệu người dùng.</li>
+      <li><strong>Điều khoản sử dụng &amp; Miễn trừ:</strong> Phần mềm được cung cấp nguyên trạng (<code>"AS IS"</code>) theo <a href="https://github.com/cuongneo/FrameNeo/blob/main/LICENSE" target="_blank" rel="noopener">FrameNeo Freeware License</a>. Người dùng tự chịu trách nhiệm quản lý mã khung, mã PIN và quyền riêng tư của các liên kết album/lịch chia sẻ.</li>
+      <li><strong>Báo cáo bảo mật &amp; Góp ý:</strong> <a href="https://github.com/cuongneo/FrameNeo/issues" target="_blank" rel="noopener">github.com/cuongneo/FrameNeo/issues</a> · Website: <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">cuongthethoi.com</a>.</li>
+    </ul>
+
+    <hr />
+
+    <h2>🇬🇧 English — Privacy, Security &amp; Disclaimer</h2>
+    <ul>
+      <li><strong>Zero Photo &amp; Credential Collection:</strong> You sign in to Google Photos directly on your own device. FrameNeo never reads passwords, never transmits login cookies, and never stores your photos on any external server.</li>
+      <li><strong>Optional Remote 4G Sync:</strong> When Remote 4G is enabled, only display settings (slideshow interval, clock/calendar layout, and public album/calendar URLs you manually enter) are stored via <code>frameneo-api.cuongthethoi.com</code> (Cloudflare Workers KV) under a random 8-character Frame Code (<code>FN-XXXX-XXXX</code>) and a 6-digit PIN.</li>
+      <li><strong>Security Controls:</strong> PINs are stored as salted <code>SHA-256</code> hashes, transmitted via <code>HTTPS POST</code> with brute-force rate limiting, SSRF host allowlisting for calendar/album feeds, and automatic <strong>90-day inactivity expiration</strong>.</li>
+      <li><strong>No Ads &amp; No Tracking:</strong> FrameNeo is freeware with zero ads, zero telemetry, and zero third-party data sharing.</li>
+      <li><strong>Disclaimer:</strong> Provided <code>"AS IS"</code> without warranty under the <a href="https://github.com/cuongneo/FrameNeo/blob/main/LICENSE" target="_blank" rel="noopener">FrameNeo Freeware License</a>. Users are responsible for keeping their Frame Code, PIN, and shared URLs private.</li>
+      <li><strong>Contact &amp; Security Reports:</strong> <a href="https://github.com/cuongneo/FrameNeo/issues" target="_blank" rel="noopener">github.com/cuongneo/FrameNeo/issues</a>.</li>
+    </ul>
+  </div>
+</body>
+</html>
