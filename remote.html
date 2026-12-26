@@ -466,6 +466,13 @@ document.getElementById("btnSendMsg").onclick = async () => {
   showMsg("connStatus", d.ok ? (text ? "Đã đẩy lời nhắn lên khung ảnh!" : "Đã xóa lời nhắn trên khung ảnh!") : (d.error || "Error"), !d.ok);
 };
 
+function readHourInput(id, fallback) {
+  const raw = document.getElementById(id).value.trim();
+  if (raw === "") return fallback;
+  const n = Number(raw);
+  return Number.isFinite(n) ? Math.max(0, Math.min(23, Math.round(n))) : fallback;
+}
+
 document.getElementById("btnSaveCfg").onclick = async () => {
   const code = localStorage.getItem("fn_code"), pin = sessionStorage.getItem("fn_pin");
   const config = {
@@ -488,8 +495,8 @@ document.getElementById("btnSaveCfg").onclick = async () => {
     rotationLock: document.getElementById("cfgRot").value,
     overlayScale: Number(document.getElementById("cfgScale").value) || 100,
     glassOpacity: Number(document.getElementById("cfgGlass").value) || 45,
-    nightStartHour: Number(document.getElementById("cfgNightStart").value) || 23,
-    nightEndHour: Number(document.getElementById("cfgNightEnd").value) || 6,
+    nightStartHour: readHourInput("cfgNightStart", 23),
+    nightEndHour: readHourInput("cfgNightEnd", 6),
     shuffle: document.getElementById("cfgShuffle").checked,
     mediaFilter: document.getElementById("cfgMediaFilter").value,
     skipVideo: document.getElementById("cfgMediaFilter").value === "photos_only",

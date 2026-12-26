@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://frameneo.cuongthethoi.com"><img src="https://img.shields.io/badge/Trang%20chủ-frameneo.cuongthethoi.com-d4a85f?style=for-the-badge" alt="Trang chủ FrameNeo" /></a>
-  <a href="https://github.com/cuongneo/FrameNeo/releases/latest"><img src="https://img.shields.io/badge/Phiên%20bản-v2.0.7-38bdf8?style=for-the-badge" alt="Phiên bản v2.0.7" /></a>
+  <a href="https://github.com/cuongneo/FrameNeo/releases/latest"><img src="https://img.shields.io/badge/Phiên%20bản-v2.1.0-38bdf8?style=for-the-badge" alt="Phiên bản v2.1.0" /></a>
   <a href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk"><img src="https://img.shields.io/badge/Android%205.0%2B-Tải%20APK-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Tải Android APK" /></a>
   <a href="https://frameneo.cuongthethoi.com/frame.html"><img src="https://img.shields.io/badge/iPhone%20%2F%20iPad-Web%20App%20PWA-a855f7?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone / iPad PWA" /></a>
   <a href="https://frameneo.cuongthethoi.com/remote.html"><img src="https://img.shields.io/badge/Điều%20khiển%204G-Cloud%20Remote-f59e0b?style=for-the-badge" alt="Điều khiển từ xa 4G" /></a>
@@ -16,13 +16,13 @@
 **FrameNeo** biến điện thoại, máy tính bảng **Android cũ (từ Android 5.0)** và **iPhone / iPad cũ** thành **Khung Ảnh Số Google Photos** sang trọng, miễn phí 100%, không quảng cáo, chạy bền bỉ 24/7 — phát triển bởi **NeoC** ([cuongthethoi.com](https://www.cuongthethoi.com)).
 
 - 🌐 **Trang chủ chính thức:** [https://frameneo.cuongthethoi.com](https://frameneo.cuongthethoi.com)
-- 🤖 **Tải Android APK (`v2.0.7` · 2,53 MB · Android 5.0+):** [FrameNeo_v2.0.0.apk](https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk)
+- 🤖 **Tải Android APK (`v2.1.0` · 2,53 MB · Android 5.0+):** [FrameNeo_v2.0.0.apk](https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk)
 - 📱 **Mở khung ảnh trên iPhone / iPad (Safari PWA):** [https://frameneo.cuongthethoi.com/frame.html](https://frameneo.cuongthethoi.com/frame.html)
 - 📡 **Điều khiển từ xa qua 4G / Wi-Fi:** [https://frameneo.cuongthethoi.com/remote.html](https://frameneo.cuongthethoi.com/remote.html)
 
 ---
 
-## Điểm nổi bật (`v2.0.7`)
+## Điểm nổi bật (`v2.1.0`)
 
 | Tính năng | Chi tiết |
 | :--- | :--- |
@@ -33,7 +33,7 @@
 | **📅 Lịch iCloud & Google Calendar (`.ics`)** | Hiển thị gọn ở góc trên bên phải với chấm màu phân biệt nhiều lịch, tự động tô nổi bật sự kiện **Hôm nay**, chế độ **thu gọn thông minh 1 dòng** (hiện số lịch hôm nay + lịch gần nhất), nút `↻` làm mới tức thì và vuốt cuộn xem chi tiết. |
 | **🕒 Đồng hồ + Lịch Âm Dương + Thời tiết** | Tính **Lịch Âm Việt Nam** chuẩn xác 100% offline (UTC+7, đánh dấu Mùng 1 & Rằm) kết hợp dự báo thời tiết miễn phí qua Open-Meteo và hiển thị ngày/địa điểm chụp ảnh (`📍`). |
 | **💬 Câu Quote tự chỉnh & Gửi lời nhắn 4G** | Tự nhập danh sách câu Quote yêu thích và số giây tự chuyển. Chỉnh toàn bộ cài đặt hoặc gửi **lời nhắn nổi tức thì** lên màn hình khung ảnh từ xa qua 4G/Wi-Fi tại `frameneo.cuongthethoi.com/remote.html`. |
-| **🛡️ Bền bỉ 24/7 trên máy cũ & Song ngữ VI / EN** | Chống lưu ảnh màn hình (**Anti Burn-in** dịch pixel mỗi 15 phút), **Tiết kiệm pin thông minh** khi rút sạc, khóa xoay màn hình, lịch ngủ đêm tự tắt màn hình, tự hồi phục Wi-Fi, tự phát/tắt tiếng video theo khung giờ ban ngày (`08:00–21:00`), chuyển ngôn ngữ **Tiếng Việt / English**. |
+| **🛡️ Bền bỉ 24/7 trên máy cũ & Song ngữ VI / EN** | Chống lưu ảnh màn hình OLED (**Anti Burn-in** dịch HUD ±18dp & đồng hồ ngủ ±25% mỗi 3 phút), bảo vệ **nhiệt pin (`> 42°C` giãn nhịp, `>= 46°C` tắt nóng)** & pin yếu, chống tràn RAM Bitmap trên Android 5–7, tự hồi phục Wi-Fi sau mất điện, khóa xoay màn hình, lịch ngủ đêm hỗ trợ `00:00`, chuyển ngôn ngữ **Tiếng Việt / English**. |
 
 ---
 
@@ -66,11 +66,11 @@
 
 ---
 
-## Mã kiểm tra SHA-256 (`v2.0.7`)
+## Mã kiểm tra SHA-256 (`v2.1.0`)
 
 | File phát hành | Nền tảng | Dung lượng | SHA-256 |
 | :--- | :--- | :---: | :--- |
-| `FrameNeo_v2.0.0.apk` | Android 5.0+ (chữ ký cố định) | `2.53 MB` | `B32BF34670BD489FFB2BBC56AEA45DF2495EACCEB75BA5EAEAE675556A1F5C3E` |
+| `FrameNeo_v2.0.0.apk` | Android 5.0+ (chữ ký cố định) | `2.53 MB` | `778E3D2CF83EC632D872FE50518125D51ACCBEF6CD0BBEC8B5919255941ACBDD` |
 
 ---
 
