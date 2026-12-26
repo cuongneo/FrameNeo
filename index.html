@@ -3,32 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="color-scheme" content="dark" />
-  <title>FrameNeo — Khung Ảnh Google Photos Tương Lai cho Android Cũ &amp; iPhone / iPad</title>
+  <title>FrameNeo v2.1.0 — Khung Ảnh Google Photos Tương Lai cho Android Cũ &amp; iPhone / iPad</title>
   <meta name="description" content="Biến điện thoại Android cũ (5.0+) và iPhone / iPad thành Khung Ảnh Số Google Photos phong cách Sci-Fi HUD. Tự chạy toàn bộ thư viện ảnh, ghép 2-3 ảnh dọc, Lịch iCloud, Âm lịch Việt Nam, Thời tiết, Quote và Điều khiển 4G." />
   <link rel="canonical" href="https://frameneo.cuongthethoi.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://frameneo.cuongthethoi.com/" />
-  <meta property="og:title" content="FrameNeo v2.0 — Khung Ảnh Google Photos Tương Lai (Android &amp; iPhone / iPad)" />
+  <meta property="og:title" content="FrameNeo v2.1.0 — Khung Ảnh Google Photos Tương Lai (Android &amp; iPhone / iPad)" />
   <meta property="og:description" content="Biến máy cũ thành Khung Ảnh Số Sci-Fi HUD: toàn bộ Google Photos, ghép 2-3 ảnh dọc, Lịch iCloud, Âm lịch VN, Thời tiết, Quote &amp; Remote 4G." />
   <meta property="og:image" content="https://frameneo.cuongthethoi.com/icon-512.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="FrameNeo v2.0 — Futuristic Google Photos Smart Frame" />
+  <meta name="twitter:title" content="FrameNeo v2.1.0 — Futuristic Google Photos Smart Frame" />
   <meta name="twitter:image" content="https://frameneo.cuongthethoi.com/icon-512.png" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "FrameNeo",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Android 5.0+, iOS / iPadOS PWA",
-    "softwareVersion": "2.0.0",
-    "url": "https://frameneo.cuongthethoi.com/",
-    "downloadUrl": "https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Person", "name": "NeoC", "url": "https://cuongthethoi.com" }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "FrameNeo",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android 5.0+, iOS / iPadOS PWA",
+        "softwareVersion": "2.1.0",
+        "url": "https://frameneo.cuongthethoi.com/",
+        "downloadUrl": "https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk",
+        "description": "Free futuristic Google Photos smart frame for old Android (5.0+) devices and iPhone/iPad (PWA), featuring portrait collage, iCloud/Google Calendar (.ics), offline Vietnamese Lunar Calendar, Open-Meteo weather, custom quotes, and PIN-secured 4G remote control.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "NeoC", "url": "https://cuongthethoi.com" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "FrameNeo có thu thập tài khoản Google hoặc ảnh cá nhân không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hoàn toàn không. Bạn đăng nhập trực tiếp với Google ngay trên thiết bị. FrameNeo không đọc mật khẩu, không gửi cookie và không lưu ảnh lên bất kỳ máy chủ trung gian nào."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "FrameNeo hỗ trợ những thiết bị nào?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hỗ trợ điện thoại và máy tính bảng Android cũ từ Android 5.0 trở lên (file APK 2,53 MB) và iPhone / iPad cũ thông qua Web App PWA trên Safari tại frameneo.cuongthethoi.com/frame.html."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tính năng Điều khiển từ xa qua 4G có an toàn không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mỗi thiết bị tự sinh mã khung 8 ký tự và PIN ngẫu nhiên 6 số, truyền qua HTTPS POST, băm SHA-256 kèm salt, khóa chống dò 2 tầng (theo mã khung và theo IP) và tự xóa cấu hình sau 90 ngày không hoạt động."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <script src="/lunar.js"></script>
@@ -214,7 +249,7 @@
   <div class="nav-in">
     <a class="brand" href="/">
       <img src="/icon-192.png" alt="FrameNeo" />
-      <span>FrameNeo <small style="color:#22d3ee;font-size:12px;">v2.0</small></span>
+      <span>FrameNeo <small style="color:#22d3ee;font-size:12px;">v2.1.0</small></span>
     </a>
     <div class="nav-links">
       <a class="pill primary" href="/remote.html" data-vi="📡 Điều khiển từ xa 4G" data-en="📡 4G Remote">📡 Điều khiển từ xa 4G</a>
@@ -330,7 +365,7 @@
     <div class="eco-grid">
       <div class="eco-card active">
         <div>
-          <div class="eco-tag" style="color:var(--cyan);">Android 5.0+ · iPhone / iPad PWA · v2.0</div>
+          <div class="eco-tag" style="color:var(--cyan);">Android 5.0+ · iPhone / iPad PWA · v2.1.0</div>
           <h3>🖼️ FrameNeo</h3>
           <p data-vi="Biến điện thoại cũ thành Khung ảnh số Google Photos tương lai, ghép 2–3 ảnh dọc, Lịch iCloud, Âm lịch &amp; Remote 4G." data-en="Turn old phones into a futuristic Google Photos smart frame with iCloud Calendar, Lunar Calendar &amp; 4G Remote.">Biến điện thoại cũ thành Khung ảnh số Google Photos tương lai, ghép 2–3 ảnh dọc, Lịch iCloud, Âm lịch &amp; Remote 4G.</p>
         </div>
@@ -357,7 +392,7 @@
 
       <div class="eco-card">
         <div>
-          <div class="eco-tag">Windows &amp; macOS</div>
+          <div class="eco-tag">Windows &amp; macOS · v3.3.8</div>
           <h3>☁️ KeepDriveNeo</h3>
           <p data-vi="Quản lý &amp; chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng." data-en="Crash-safe Google Drive &amp; Multi-Cloud desktop manager built on rclone with zero-bandwidth Server-Side Copy.">Quản lý &amp; chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng.</p>
         </div>
@@ -391,6 +426,7 @@
     <a href="https://keepdriveneo.cuongthethoi.com" target="_blank" rel="noopener">☁️ KeepDriveNeo</a>
     <a href="https://github.com/cuongneo/FrameNeo" target="_blank" rel="noopener">⬇️ GitHub</a>
     <a href="privacy.html" data-vi="🔒 Bảo mật &amp; Quyền riêng tư" data-en="🔒 Privacy &amp; Security">🔒 Bảo mật &amp; Quyền riêng tư</a>
+    <a href="https://github.com/cuongneo/FrameNeo/blob/main/SECURITY.md" target="_blank" rel="noopener">🛡️ Security Policy</a>
     <a href="https://github.com/cuongneo/FrameNeo/blob/main/LICENSE" target="_blank" rel="noopener" data-vi="📄 Giấy phép" data-en="📄 License">📄 Giấy phép</a>
     <a href="https://github.com/cuongneo/FrameNeo/issues" target="_blank" rel="noopener" data-vi="💬 Góp ý &amp; Báo lỗi" data-en="💬 Feedback &amp; Issues">💬 Góp ý &amp; Báo lỗi</a>
   </div>

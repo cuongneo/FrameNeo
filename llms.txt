@@ -1,0 +1,35 @@
+# FrameNeo
+
+> Free, ad-free futuristic Google Photos smart digital frame for old Android devices (5.0+ APK) and old iPhone / iPad devices (Safari PWA), built by NeoC.
+
+## Key Facts (v2.1.0 — Latest)
+- **Developer:** NeoC (https://www.cuongthethoi.com)
+- **Official Website:** https://frameneo.cuongthethoi.com/
+- **iPhone / iPad PWA Frame:** https://frameneo.cuongthethoi.com/frame.html
+- **4G / Wi-Fi Cloud Remote:** https://frameneo.cuongthethoi.com/remote.html
+- **Android APK Download (2.53 MB, Android 5.0+):** https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk
+- **Android APK SHA-256:** `778E3D2CF83EC632D872FE50518125D51ACCBEF6CD0BBEC8B5919255941ACBDD`
+- **Pricing:** 100% free forever, zero ads.
+- **Languages:** Bilingual Vietnamese (VI) and English (EN).
+
+## Core Features
+- Plays full Google Photos libraries (Android one-time sign-in) or shared album links (Android & iPhone/iPad PWA).
+- Smart 4-mode random engine (multi-year balanced, recent bias, old memories, custom query rotation) with 500-photo dedup history.
+- Smart Fill crop + Blur background + automatic 2–3 portrait photo collage on landscape screens.
+- 5 themes: `FrameNeo` (Champagne Gold default), `Cyber HUD`, `Cinema Editorial`, `Gallery Polaroid`, and `Zen Pure`.
+- Multi-calendar `.ics` sync (iCloud, Google Calendar, Outlook, Yahoo, Proton, Zoho, Fastmail) with color dots.
+- 100% offline Vietnamese Lunar Calendar (UTC+7) + live Open-Meteo weather + customizable quotes.
+- 24/7 old-device durability: Anti Burn-in pixel shift (±18dp HUD, ±25% night clock every 3m), battery temperature protection (>42°C throttle, >=46°C thermal sleep), Android 5–7 Bitmap OOM guards, Wi-Fi auto-recovery, and `00:00` midnight sleep schedule support.
+
+## Security & Privacy
+- Zero Google password/cookie/photo collection.
+- 4G Remote API uses salted SHA-256 PIN hashing over HTTPS POST, two-tier brute-force lockouts, strict calendar/album SSRF allowlists with hop-by-hop redirect validation, prototype pollution stripping, and 90-day KV auto-expiry.
+- Security Policy: https://github.com/cuongneo/FrameNeo/blob/main/SECURITY.md
+- Privacy Policy: https://frameneo.cuongthethoi.com/privacy.html
+
+## NeoC Software Ecosystem
+- **FrameNeo v2.1.0:** https://frameneo.cuongthethoi.com — Smart Google Photos frame (Android 5.0+ & iPhone/iPad PWA).
+- **KeepDriveNeo v3.3.8:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud manager (Windows & macOS).
+- **SweepNeo:** https://sweepneo.cuongthethoi.com — Safe Trash-first disk cleaner (Windows & macOS).
+- **TickNeo:** https://tickneo.cuongthethoi.com — AI task bridge (`TickAI`) & daily task manager (`TickDaily`).
+- **Author Bio:** https://bio.cuongthethoi.com
