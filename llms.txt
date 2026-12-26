@@ -7,7 +7,7 @@
 - **Official Website:** https://frameneo.cuongthethoi.com/
 - **iPhone / iPad PWA Frame:** https://frameneo.cuongthethoi.com/frame.html
 - **4G / Wi-Fi Cloud Remote:** https://frameneo.cuongthethoi.com/remote.html
-- **Android APK Download (2.53 MB, Android 5.0+):** https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk
+- **Android APK Download (2.53 MB, Android 5.0+):** https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.1.0.apk (legacy alias `FrameNeo_v2.0.0.apk` also serves the identical `v2.1.0` binary)
 - **Android APK SHA-256:** `778E3D2CF83EC632D872FE50518125D51ACCBEF6CD0BBEC8B5919255941ACBDD`
 - **Pricing:** 100% free forever, zero ads.
 - **Languages:** Bilingual Vietnamese (VI) and English (EN).
@@ -30,6 +30,6 @@
 ## NeoC Software Ecosystem
 - **FrameNeo v2.1.0:** https://frameneo.cuongthethoi.com — Smart Google Photos frame (Android 5.0+ & iPhone/iPad PWA).
 - **KeepDriveNeo v3.3.8:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud manager (Windows & macOS).
-- **SweepNeo:** https://sweepneo.cuongthethoi.com — Safe Trash-first disk cleaner (Windows & macOS).
-- **TickNeo:** https://tickneo.cuongthethoi.com — AI task bridge (`TickAI`) & daily task manager (`TickDaily`).
+- **SweepNeo v1.2.3:** https://sweepneo.cuongthethoi.com — Safe Trash-first disk cleaner (Windows & macOS, Inno Setup 6 clean installer).
+- **TickNeo v2.3.3:** https://tickneo.cuongthethoi.com — AI task bridge (`TickAI`) & daily task manager (`TickDaily`) synced across Windows, macOS & iPhone PWA.
 - **Author Bio:** https://bio.cuongthethoi.com

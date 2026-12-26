@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://frameneo.cuongthethoi.com"><img src="https://img.shields.io/badge/Trang%20chủ-frameneo.cuongthethoi.com-d4a85f?style=for-the-badge" alt="Trang chủ FrameNeo" /></a>
   <a href="https://github.com/cuongneo/FrameNeo/releases/latest"><img src="https://img.shields.io/badge/Phiên%20bản-v2.1.0-38bdf8?style=for-the-badge" alt="Phiên bản v2.1.0" /></a>
-  <a href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk"><img src="https://img.shields.io/badge/Android%205.0%2B-Tải%20APK-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Tải Android APK" /></a>
+  <a href="https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.1.0.apk"><img src="https://img.shields.io/badge/Android%205.0%2B-Tải%20APK-10b981?style=for-the-badge&logo=android&logoColor=white" alt="Tải Android APK" /></a>
   <a href="https://frameneo.cuongthethoi.com/frame.html"><img src="https://img.shields.io/badge/iPhone%20%2F%20iPad-Web%20App%20PWA-a855f7?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone / iPad PWA" /></a>
   <a href="https://frameneo.cuongthethoi.com/remote.html"><img src="https://img.shields.io/badge/Điều%20khiển%204G-Cloud%20Remote-f59e0b?style=for-the-badge" alt="Điều khiển từ xa 4G" /></a>
   <img src="https://img.shields.io/badge/Ngôn%20ngữ-VI%20%7C%20EN-64748b?style=for-the-badge" alt="Song ngữ Việt / Anh" />
@@ -16,7 +16,7 @@
 **FrameNeo** biến điện thoại, máy tính bảng **Android cũ (từ Android 5.0)** và **iPhone / iPad cũ** thành **Khung Ảnh Số Google Photos** sang trọng, miễn phí 100%, không quảng cáo, chạy bền bỉ 24/7 — phát triển bởi **NeoC** ([cuongthethoi.com](https://www.cuongthethoi.com)).
 
 - 🌐 **Trang chủ chính thức:** [https://frameneo.cuongthethoi.com](https://frameneo.cuongthethoi.com)
-- 🤖 **Tải Android APK (`v2.1.0` · 2,53 MB · Android 5.0+):** [FrameNeo_v2.0.0.apk](https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk)
+- 🤖 **Tải Android APK (`v2.1.0` · 2,53 MB · Android 5.0+):** [FrameNeo_v2.1.0.apk](https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.1.0.apk)
 - 📱 **Mở khung ảnh trên iPhone / iPad (Safari PWA):** [https://frameneo.cuongthethoi.com/frame.html](https://frameneo.cuongthethoi.com/frame.html)
 - 📡 **Điều khiển từ xa qua 4G / Wi-Fi:** [https://frameneo.cuongthethoi.com/remote.html](https://frameneo.cuongthethoi.com/remote.html)
 
@@ -40,7 +40,7 @@
 ## Hướng dẫn cài đặt nhanh
 
 ### 1. Trên điện thoại / máy tính bảng Android cũ (Android 5.0 trở lên)
-1. Tải file **[FrameNeo_v2.0.0.apk](https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.0.0.apk)** trực tiếp về máy Android.
+1. Tải file **[FrameNeo_v2.1.0.apk](https://github.com/cuongneo/FrameNeo/releases/latest/download/FrameNeo_v2.1.0.apk)** trực tiếp về máy Android.
 2. Mở file APK, bật quyền **Cài đặt ứng dụng không rõ nguồn gốc** (Install unknown apps) nếu máy hỏi, rồi bấm **Cài đặt**.
 3. Mở **FrameNeo**, chạm nút **Đăng nhập Google** để đăng nhập tài khoản Google Photos 1 lần — khung ảnh sẽ tự động chạy toàn màn hình.
 4. Chạm vào màn hình để hiện thanh điều khiển góc trên trái → bấm **⚙️ Cài đặt** để thêm link lịch iCloud `.ics`, chọn chủ đề, chỉnh chế độ Random, Quote và kết nối Điều khiển từ xa 4G.
@@ -70,15 +70,16 @@
 
 | File phát hành | Nền tảng | Dung lượng | SHA-256 |
 | :--- | :--- | :---: | :--- |
-| `FrameNeo_v2.0.0.apk` | Android 5.0+ (chữ ký cố định) | `2.53 MB` | `778E3D2CF83EC632D872FE50518125D51ACCBEF6CD0BBEC8B5919255941ACBDD` |
+| `FrameNeo_v2.1.0.apk` | Android 5.0+ (chữ ký cố định) | `2.53 MB` | `778E3D2CF83EC632D872FE50518125D51ACCBEF6CD0BBEC8B5919255941ACBDD` |
+| `FrameNeo_v2.0.0.apk` *(link cũ giữ tương thích)* | Android 5.0+ (cùng bản `v2.1.0`) | `2.53 MB` | `778E3D2CF83EC632D872FE50518125D51ACCBEF6CD0BBEC8B5919255941ACBDD` |
 
 ---
 
 ## Hệ sinh thái phần mềm NeoC
 
-- 🖼️ **[FrameNeo](https://frameneo.cuongthethoi.com)** — Khung ảnh số Google Photos tương lai cho Android cũ & iPhone / iPad PWA, kèm Lịch iCloud, Lịch Âm Dương & Điều khiển 4G.
-- ✅ **[TickNeo](https://tickneo.cuongthethoi.com)** — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`) cho Windows / macOS / iPhone.
-- 🧹 **[SweepNeo](https://sweepneo.cuongthethoi.com)** — Dọn dẹp rác máy tính an toàn cho Windows & macOS, mặc định chuyển vào Thùng rác.
+- 🖼️ **[FrameNeo v2.1.0](https://frameneo.cuongthethoi.com)** — Khung ảnh số Google Photos tương lai cho Android cũ & iPhone / iPad PWA, kèm Lịch iCloud, Lịch Âm Dương & Điều khiển 4G.
+- ✅ **[TickNeo v2.3.3](https://tickneo.cuongthethoi.com)** — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`) cho Windows / macOS / iPhone PWA.
+- 🧹 **[SweepNeo v1.2.3](https://sweepneo.cuongthethoi.com)** — Dọn dẹp rác máy tính an toàn cho Windows & macOS, bộ cài Inno Setup 6 sạch diệt virus, mặc định chuyển vào Thùng rác.
 - ☁️ **[KeepDriveNeo v3.3.8](https://keepdriveneo.cuongthethoi.com)** — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ, chống mất điện, 0 tốn mạng, miễn phí 100% trọn đời.
 - 🔗 **[Bio & Hệ thống kênh NeoC](https://bio.cuongthethoi.com)** · 🌐 **[cuongthethoi.com](https://www.cuongthethoi.com)** · 🛡️ **[SECURITY.md](SECURITY.md)**
 
