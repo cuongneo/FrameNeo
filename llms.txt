@@ -29,7 +29,7 @@
 
 ## NeoC Software Ecosystem
 - **FrameNeo v2.1.0:** https://frameneo.cuongthethoi.com — Smart Google Photos frame (Android 5.0+ & iPhone/iPad PWA).
-- **KeepDriveNeo v3.3.8:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud manager (Windows & macOS).
+- **KeepDriveNeo v3.3.9:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud manager (Windows & macOS).
 - **SweepNeo v1.2.3:** https://sweepneo.cuongthethoi.com — Safe Trash-first disk cleaner (Windows & macOS, Inno Setup 6 clean installer).
 - **TickNeo v2.3.3:** https://tickneo.cuongthethoi.com — AI task bridge (`TickAI`) & daily task manager (`TickDaily`) synced across Windows, macOS & iPhone PWA.
 - **Author Bio:** https://bio.cuongthethoi.com

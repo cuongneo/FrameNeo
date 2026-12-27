@@ -80,7 +80,7 @@
 - 🖼️ **[FrameNeo v2.1.0](https://frameneo.cuongthethoi.com)** — Khung ảnh số Google Photos tương lai cho Android cũ & iPhone / iPad PWA, kèm Lịch iCloud, Lịch Âm Dương & Điều khiển 4G.
 - ✅ **[TickNeo v2.3.3](https://tickneo.cuongthethoi.com)** — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`) cho Windows / macOS / iPhone PWA.
 - 🧹 **[SweepNeo v1.2.3](https://sweepneo.cuongthethoi.com)** — Dọn dẹp rác máy tính an toàn cho Windows & macOS, bộ cài Inno Setup 6 sạch diệt virus, mặc định chuyển vào Thùng rác.
-- ☁️ **[KeepDriveNeo v3.3.8](https://keepdriveneo.cuongthethoi.com)** — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ, chống mất điện, 0 tốn mạng, miễn phí 100% trọn đời.
+- ☁️ **[KeepDriveNeo v3.3.9](https://keepdriveneo.cuongthethoi.com)** — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ, chống mất điện, 0 tốn mạng, miễn phí 100% trọn đời.
 - 🔗 **[Bio & Hệ thống kênh NeoC](https://bio.cuongthethoi.com)** · 🌐 **[cuongthethoi.com](https://www.cuongthethoi.com)** · 🛡️ **[SECURITY.md](SECURITY.md)**
 
 ---
