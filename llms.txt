@@ -29,9 +29,9 @@
 
 ## NeoC Software Ecosystem
 - **FrameNeo v2.1.0:** https://frameneo.cuongthethoi.com — Smart Google Photos frame (Android 5.0+ & iPhone/iPad PWA).
-- **KeepDriveNeo v3.3.9:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud manager (Windows & macOS).
+- **KeepDriveNeo v3.3.10:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud manager (Windows & macOS).
 - **SweepNeo v1.2.3:** https://sweepneo.cuongthethoi.com — Safe Trash-first disk cleaner (Windows & macOS, Inno Setup 6 clean installer).
-- **TickNeo v2.3.3:** https://tickneo.cuongthethoi.com — AI task bridge (`TickAI`) & daily task manager (`TickDaily`) synced across Windows, macOS & iPhone PWA.
+- **TickNeo v2.4.1:** https://tickneo.cuongthethoi.com — AI task bridge (`TickAI`) & daily task manager (`TickDaily`) synced across Windows, macOS & iPhone PWA.
 - **ScreenShield Neo v1.0.0:** https://screenshield.cuongthethoi.com — 100% Offline Chrome & Edge extension that auto-blurs balances, emails, API keys & chats during screen sharing (Free & $9 Lifetime Pro).
 - **Sổ Thuế HKD — TaxNeo v1.0.0:** https://sothue.cuongthethoi.com — 100% Offline Local-First PWA for Vietnam Household Business tax 2026–2027, bank/e-commerce CSV reconciliation & ledger export (Free & 199k Lifetime Pro).
 - **Author Bio:** https://bio.cuongthethoi.com
